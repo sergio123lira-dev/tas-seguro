@@ -44,7 +44,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .msg.bad{background:rgba(255,90,120,.12);border:1px solid rgba(255,90,120,.45);color:#ffc2cd}
 
 /* CRM: visual da marca Tás (azul, fonte do site) */
-#v-app{background:#f4f7fd;color:#0d1530;min-height:100vh;font:14px/1.5 "Figtree",system-ui,-apple-system,sans-serif}
+#v-app{color-scheme:light;background:#f4f7fd;color:#0d1530;min-height:100vh;font:14px/1.5 "Figtree",system-ui,-apple-system,sans-serif}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px;background:#fff;border-bottom:1px solid #e3e9f4;flex-wrap:wrap;position:sticky;top:0;z-index:5}
 .top .logo{color:#0d1530;font:800 16px "Plus Jakarta Sans",system-ui,sans-serif}
 .top .logo svg{width:24px;height:24px}
@@ -124,6 +124,11 @@ button.pri:hover,.pri:hover{background:#0838d1}
 .clientes tr[data-cid]:hover{background:#f8faff}
 .clientes tr.sel{background:#eef4ff}
 .empty{padding:20px;color:#4b5678;text-align:center}
+.det{background:#fff;border:1px solid #e3e9f4;border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(13,21,48,.04);min-width:0}
+.det h3{font:800 18px "Plus Jakarta Sans",system-ui,sans-serif;color:#0d1530;margin:0 0 6px}
+.det .f{margin-top:0}
+.det input,.det select,.det textarea{background:#fff;color:#0d1530}
+.det .save{width:100%;margin-top:14px;padding:12px;font-size:15px}
 .note{font-size:13px;color:#067647;margin-top:10px;min-height:1.2em;font-weight:600}
 .note.err{color:#b42318}
 </style>
@@ -174,7 +179,7 @@ button.pri:hover,.pri:hover{background:#0838d1}
         <table><thead><tr><th>Nome</th><th>Telefone</th><th>Seguro</th><th>Veículo</th><th>Status</th></tr></thead><tbody id="c-rows"></tbody></table>
         <p class="empty" id="c-empty">Nenhum cliente cadastrado ainda.</p>
       </div>
-      <aside id="c-det"><p class="empty">Escolha um cliente na lista ou clique em "Novo cliente".</p></aside>
+      <aside class="det" id="c-det"><p class="empty">Escolha um cliente na lista ou clique em "Novo cliente".</p></aside>
     </div>
   </div>
 
