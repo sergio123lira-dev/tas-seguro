@@ -7,6 +7,15 @@
 import { getStore } from "@netlify/blobs";
 import crypto from "node:crypto";
 
+// Etapas do funil (mesmas do CRM de protótipo) e motivos de perda.
+const ETAPAS = ["novo", "qualificado", "atendimento", "cotando", "enviada", "fechado", "perdido", "posvenda"];
+const MOTIVOS = ["preco", "ja_tem", "nao_respondeu", "cobertura", "outro"];
+const FOLLOW = [1, 3, 7]; // dias após o envio da cotação
+// Status antigo (cotações salvas antes do funil) -> etapa nova
+const DE_LEGADO = { novo: "novo", contato: "atendimento", enviada: "enviada", fechado: "fechado", perdido: "perdido" };
+// Etapa nova -> status antigo (mantido para compatibilidade)
+const PARA_LEGADO = { novo: "novo", qualificado: "contato", atendimento: "contato", cotando: "contato", enviada: "enviada", fechado: "fechado", perdido: "perdido", posvenda: "fechado" };
+
 const resposta = (obj, status = 200) =>
   new Response(JSON.stringify(obj), {
     status,
@@ -99,12 +108,29 @@ export default async (req, context) => {
       const meta = await lerMeta();
       const id = String(corpo.id || "");
       if (!id) return resposta({ erro: "id" }, 400);
+      const antes = meta[id] || {};
+      const atual = antes.etapa || DE_LEGADO[antes.status] || "novo";
+      const etapa = ETAPAS.includes(corpo.etapa) ? corpo.etapa : atual;
+      const motivo = MOTIVOS.includes(corpo.motivo) ? corpo.motivo : "";
+      if (etapa === "perdido" && !motivo) return resposta({ erro: "motivo" }, 400);
+      const agora = new Date().toISOString();
+      const mudou = etapa !== atual;
+      const historico = Array.isArray(antes.historico) ? antes.historico.slice(-49) : [];
+      if (mudou) historico.push({ de: atual, para: etapa, quando: agora });
+      const fu = Array.isArray(corpo.fu) ? corpo.fu.map(Number).filter((d) => FOLLOW.includes(d)) : (antes.fu || []);
       meta[id] = {
-        status: String(corpo.status || "novo").slice(0, 20),
+        etapa,
+        status: PARA_LEGADO[etapa],
+        motivo: etapa === "perdido" ? motivo : "",
+        proxima: String(corpo.proxima || "").slice(0, 200),
+        enviadoEm: antes.enviadoEm || (etapa === "enviada" ? agora : ""),
+        fu: [...new Set(fu)],
+        historico,
         nota: String(corpo.nota || "").slice(0, 4000),
         valor: String(corpo.valor || "").slice(0, 40),
         arquivado: !!corpo.arquivado,
-        atualizado: new Date().toISOString(),
+        alterado: mudou || !antes.alterado ? agora : antes.alterado,
+        atualizado: agora,
       };
       await store.setJSON("meta", meta);
       return resposta({ ok: true });
