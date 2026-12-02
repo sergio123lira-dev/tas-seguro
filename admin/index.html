@@ -43,63 +43,88 @@ button,input,select,textarea{font:inherit;color:inherit}
 .msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14.5px;font-weight:600}
 .msg.bad{background:rgba(255,90,120,.12);border:1px solid rgba(255,90,120,.45);color:#ffc2cd}
 
-/* CRM (visual do protótipo) */
-#v-app{background:#f6f7f9;color:#1d2330;min-height:100vh;font:14px/1.45 system-ui,-apple-system,"Figtree",sans-serif}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:#fff;border-bottom:1px solid #e3e6ec;flex-wrap:wrap}
-.top .logo{color:#1d2330;font-size:16px}
+/* CRM: visual da marca Tás (azul, fonte do site) */
+#v-app{background:#f4f7fd;color:#0d1530;min-height:100vh;font:14px/1.5 "Figtree",system-ui,-apple-system,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px;background:#fff;border-bottom:1px solid #e3e9f4;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.top .logo{color:#0d1530;font:800 16px "Plus Jakarta Sans",system-ui,sans-serif}
 .top .logo svg{width:24px;height:24px}
-.top .logo b{color:#1d4ed8}
+.top .logo b{color:#0a4dff}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
-.tabs{display:flex;gap:6px;padding:10px 18px 0;flex-wrap:wrap}
-.tabs button{border:1px solid #cfd5df;background:#fff;color:#3a4357;font-weight:600;font-size:13px;padding:7px 14px;border-radius:999px;cursor:pointer}
-.tabs button[aria-pressed="true"]{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
-button,select,input,textarea{font:inherit;font-size:13px;padding:6px 8px;border:1px solid #cfd5df;border-radius:8px;background:#fff;color:#1d2330}
-button{cursor:pointer}
-button.pri{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
-button.perigo{color:#b42318;border-color:#f1b8b2}
-.filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 18px}
-.filtros input{min-width:240px}
-.check{font-size:13px;display:flex;align-items:center;gap:4px}
-.metricas{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 10px}
-.m{background:#fff;border:1px solid #e3e6ec;border-radius:10px;padding:6px 12px;font-size:12px;color:#5b6475}
-.m b{display:block;font-size:16px;color:#1d2330}
-.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:10px;overflow-x:auto;padding:10px 18px 24px}
-.col{background:#eceef3;border-radius:12px;padding:8px;min-height:320px}
-.col.sobre{outline:2px dashed #1d4ed8}
-.col h2{font-size:13px;margin:4px 6px 8px;display:flex;justify-content:space-between;color:#3a4357}
-.card{background:#fff;border:1px solid #e3e6ec;border-radius:10px;padding:9px 10px;margin-bottom:8px;cursor:grab;font-size:13px}
-.card:hover{border-color:#9fb3e8}
-.card .n{font-weight:600}
-.card .s{color:#5b6475;font-size:12px;margin-top:2px}
-.tag{display:inline-block;font-size:11px;padding:2px 6px;border-radius:6px;background:#eef2ff;color:#2a3f9e;margin-top:4px}
-.alerta{color:#b42318;font-size:12px;margin-top:4px}
-.aviso{font-size:12px;color:#5b6475;padding:0 18px 16px}
-.painel{position:fixed;top:0;right:0;width:min(420px,100%);height:100%;background:#fff;box-shadow:-6px 0 24px rgba(0,0,0,.12);padding:16px;overflow:auto;display:none;box-sizing:border-box;z-index:10}
+.acts button,.tabs button,.filtros select,.filtros input,.painel select,.painel input,.painel textarea,.det select,.det input,.det textarea{font:inherit;font-size:13.5px;padding:8px 12px;border:1px solid #d3dcec;border-radius:999px;background:#fff;color:#0d1530}
+.acts button{cursor:pointer;font-weight:600;transition:background .15s,border-color .15s}
+.acts button:hover{background:#eef4ff;border-color:#9fb3e8}
+button.pri,.pri{background:#0a4dff;color:#fff;border-color:#0a4dff}
+button.pri:hover,.pri:hover{background:#0838d1}
+.tabs{display:flex;gap:8px;padding:14px 22px 0;flex-wrap:wrap}
+.tabs button{border:1px solid #d3dcec;background:#fff;color:#4b5678;font-weight:700;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:#0a4dff;color:#fff;border-color:#0a4dff}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:16px 22px 8px}
+.filtros input[type=search]{min-width:280px;flex:1 1 280px;border-radius:999px;padding:9px 16px}
+.filtros input:focus,.filtros select:focus{outline:none;border-color:#0a4dff;box-shadow:0 0 0 3px rgba(10,77,255,.12)}
+.check{font-size:13.5px;color:#4b5678;display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.check input{accent-color:#0a4dff;width:16px;height:16px}
+.metricas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:8px 22px 14px}
+.m{background:#fff;border:1px solid #e3e9f4;border-radius:16px;padding:16px 18px;color:#4b5678;font-size:13px;font-weight:600;box-shadow:0 1px 2px rgba(13,21,48,.04)}
+.m b{display:block;font:800 28px/1.1 "Plus Jakarta Sans",system-ui,sans-serif;color:#0d1530;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.m.alerta-m b{color:#b42318}
+.m.ok-m b{color:#11a46b}
+@media (max-width:760px){.metricas{grid-template-columns:1fr 1fr}}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding:6px 22px 28px}
+.col{background:#eaf0fb;border-radius:18px;padding:10px;min-height:340px;min-width:0;border:1px solid transparent;transition:border-color .15s,background .15s}
+.col.sobre{border-color:#0a4dff;border-style:dashed;background:#e2ebff}
+.col>h2{font:700 13.5px "Plus Jakarta Sans",system-ui,sans-serif;margin:4px 6px 12px;display:flex;justify-content:space-between;align-items:center;color:#0d1530;padding:2px 2px}
+.col>h2 span:first-child{display:flex;align-items:center;gap:8px}
+.col>h2 span:first-child::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,#7c86a6);display:inline-block}
+.col>h2 span:last-child{background:#fff;color:#4b5678;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;border:1px solid #d3dcec}
+.col[data-etapa=novo]{--c:#0a4dff}
+.col[data-etapa=qualificado]{--c:#00aaff}
+.col[data-etapa=atendimento]{--c:#7c3aed}
+.col[data-etapa=cotando]{--c:#db2777}
+.col[data-etapa=enviada]{--c:#d97706}
+.col[data-etapa=fechado]{--c:#11a46b}
+.col[data-etapa=perdido]{--c:#7c86a6}
+.col[data-etapa=posvenda]{--c:#0d9488}
+.card{background:#fff;border:1px solid #e3e9f4;border-radius:14px;padding:12px 13px;margin-bottom:10px;cursor:grab;font-size:13.5px;box-shadow:0 1px 2px rgba(13,21,48,.05);transition:transform .12s,box-shadow .12s,border-color .12s}
+.card:hover{border-color:#9fb3e8;box-shadow:0 6px 16px rgba(10,77,255,.12);transform:translateY(-1px)}
+.card:active{cursor:grabbing}
+.card .n{font:700 14.5px "Plus Jakarta Sans",system-ui,sans-serif;color:#0d1530}
+.card .s{color:#4b5678;font-size:12.5px;margin-top:3px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef4ff;color:#0838d1;margin-top:8px;margin-right:4px}
+.alerta{display:inline-block;color:#b42318;font-size:12px;font-weight:700;margin-top:8px}
+.card .s+.s{margin-top:4px}
+.aviso{font-size:12.5px;color:#4b5678;padding:0 22px 22px}
+.empty{padding:28px;color:#4b5678;text-align:center;background:#fff;border:1px dashed #d3dcec;border-radius:16px}
+.painel{position:fixed;top:0;right:0;width:min(440px,100%);height:100%;background:#fff;box-shadow:-12px 0 32px rgba(13,21,48,.14);padding:22px;overflow:auto;display:none;box-sizing:border-box;z-index:10}
 .painel.on{display:block}
-.painel label,.det label{display:block;font-size:12px;color:#5b6475;margin:10px 0 4px}
-.painel input,.painel select,.painel textarea,.det input,.det select,.det textarea{width:100%;box-sizing:border-box}
-.fu{display:flex;gap:14px;font-size:13px;margin-top:6px}
-.fu label{display:inline-flex;align-items:center;gap:4px;margin:0;color:#1d2330}
-.fu input{width:auto}
-.erro{color:#b42318;font-size:12px;margin-top:8px;min-height:16px}
-.hist{font-size:12px;color:#5b6475;margin-top:8px;line-height:1.7}
-.acoes{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.info{font-size:12.5px;color:#5b6475;background:#f6f7f9;border-radius:8px;padding:8px 10px;margin-top:10px;line-height:1.6}
-.info a{color:#1d4ed8;font-weight:600}
-.plate{font-weight:700;letter-spacing:.06em;background:#fff;border:1px solid #cfd5df;border-radius:5px;padding:0 5px}
-.lista{padding:0 18px 24px}
-.lista table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e3e6ec;border-radius:10px;overflow:hidden}
-.lista th,.lista td{text-align:left;padding:8px 10px;border-bottom:1px solid #eef0f4;font-size:13px}
-.lista th{color:#5b6475;font-weight:600;background:#fafbfc}
-.lista tr[data-id]{cursor:pointer}
-.clientes{display:grid;grid-template-columns:1fr 360px;gap:14px;padding:12px 18px 24px;align-items:start}
+.painel>h2{font:800 18px "Plus Jakarta Sans",system-ui,sans-serif;margin:0 0 4px;color:#0d1530}
+.painel label,.det label{display:block;font-size:12px;font-weight:700;color:#4b5678;margin:14px 0 6px;letter-spacing:.02em}
+.painel input,.painel select,.painel textarea,.det input,.det select,.det textarea{width:100%;box-sizing:border-box;border-radius:12px;padding:10px 12px}
+.painel textarea{border-radius:12px}
+.fu{display:flex;gap:14px;font-size:13.5px;margin-top:6px}
+.fu label{display:inline-flex;align-items:center;gap:6px;margin:0;color:#0d1530;font-weight:600}
+.fu input{width:auto;accent-color:#0a4dff}
+.erro{color:#b42318;font-size:12.5px;margin-top:10px;min-height:16px;font-weight:600}
+.hist{font-size:12.5px;color:#4b5678;margin-top:10px;line-height:1.7}
+.acoes{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.acoes button{padding:10px 18px;font-weight:700}
+.info{font-size:13px;color:#4b5678;background:#f4f7fd;border:1px solid #e3e9f4;border-radius:14px;padding:12px 14px;margin-top:12px;line-height:1.65}
+.info a{color:#0a4dff;font-weight:700}
+.plate{font-weight:800;letter-spacing:.06em;background:#fff;border:1px solid #d3dcec;border-radius:6px;padding:0 6px;font-size:12.5px}
+.lista{padding:0 22px 24px}
+.lista table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e3e9f4;border-radius:14px;overflow:hidden}
+.lista th,.lista td{text-align:left;padding:10px 12px;border-bottom:1px solid #eef1f7;font-size:13px}
+.lista th{color:#4b5678;font-weight:700;background:#f8faff}
+.clientes{display:grid;grid-template-columns:1fr 380px;gap:16px;padding:14px 22px 28px;align-items:start}
 @media (max-width:900px){.clientes{grid-template-columns:1fr}}
-.clientes>div{background:#fff;border:1px solid #e3e6ec;border-radius:12px;padding:12px;min-width:0}
-.clientes table{width:100%;border-collapse:collapse;font-size:13px}
-.clientes th,.clientes td{text-align:left;padding:7px 8px;border-bottom:1px solid #eef0f4}
+.clientes>div{background:#fff;border:1px solid #e3e9f4;border-radius:18px;padding:16px;min-width:0;box-shadow:0 1px 2px rgba(13,21,48,.04)}
+.clientes table{width:100%;border-collapse:collapse;font-size:13.5px}
+.clientes th,.clientes td{text-align:left;padding:10px 10px;border-bottom:1px solid #eef1f7}
+.clientes th{color:#4b5678;font-weight:700;font-size:12.5px}
 .clientes tr[data-cid]{cursor:pointer}
-.empty{padding:20px;color:#5b6475;text-align:center}
-.note{font-size:12.5px;color:#067647;margin-top:8px;min-height:1.2em}
+.clientes tr[data-cid]:hover{background:#f8faff}
+.clientes tr.sel{background:#eef4ff}
+.empty{padding:20px;color:#4b5678;text-align:center}
+.note{font-size:13px;color:#067647;margin-top:10px;min-height:1.2em;font-weight:600}
 .note.err{color:#b42318}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/icones/favicon.svg"><link rel="apple-touch-icon" href="/icones/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#05081a"></head>
@@ -273,8 +298,8 @@ function render() {
   const ativos = leads.filter(l => !l.arq);
   $('metricas').innerHTML =
     `<div class="m"><b>${ativos.length}</b>cotações ativas</div>` +
-    `<div class="m"><b>${ativos.filter(parado).length}</b>paradas há mais de 24 h</div>` +
-    `<div class="m"><b>${ativos.filter(l => l.etapa === 'fechado' || l.etapa === 'posvenda').length}</b>fechadas</div>`;
+    `<div class="m alerta-m"><b>${ativos.filter(parado).length}</b>paradas há mais de 24 h</div>` +
+    `<div class="m ok-m"><b>${ativos.filter(l => l.etapa === 'fechado' || l.etapa === 'posvenda').length}</b>fechadas</div>`;
   $('board').innerHTML = leads.length
     ? ETAPAS.map(([k, nome]) => {
         const itens = filtrados.filter(l => l.etapa === k);
