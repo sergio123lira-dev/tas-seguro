@@ -184,7 +184,7 @@ const lead = i => {
   return {
     id: i.id, numero: i.numero, criado: i.criado,
     nome: d.nome || '', tel: d.tel || '', cidade: d.cidade || '',
-    produto: d.produto || produtoDe(d.tipo), origem: d.origem_meio || 'nao', origemTxt: d.origem || '',
+    produto: d.produto || produtoDe(d.tipo), origem: ORIGENS[d.origem_meio] ? d.origem_meio : (ORIGENS[d.origem] ? d.origem : 'nao'), origemTxt: d.origem || '',
     tipo: d.tipo || '', modelo: d.modelo || '', ano: d.ano || '', placa: (d.placa || '').toUpperCase(), email: d.email || '',
     etapa: i.etapa || DE_LEGADO[i.status] || 'novo', motivo: i.motivo || '', proxima: i.proxima || '',
     nota: i.nota || '', valor: i.valor || '', campanha: d.campanha || '',
