@@ -141,6 +141,29 @@ export default async (req, context) => {
         atualizado: agora,
       };
       await store.setJSON("meta", meta);
+      // Cotação fechada vira cliente automaticamente (sem apagar o cadastro manual)
+      if (corpo.cliente && (etapa === "fechado" || etapa === "posvenda")) {
+        const c = corpo.cliente;
+        const lista = await lerClientes();
+        const cid = `cot-${id}`;
+        const reg = {
+          id: cid,
+          nome: String(c.nome || "").trim().slice(0, 120) || "Sem nome",
+          tel: String(c.tel || "").trim().slice(0, 30),
+          email: String(c.email || "").trim().slice(0, 120),
+          seguro: String(c.seguro || "").slice(0, 60),
+          veiculo: String(c.veiculo || "").trim().slice(0, 120),
+          placa: String(c.placa || "").trim().toUpperCase().slice(0, 10),
+          status: "fechado",
+          valor: String(c.valor || "").slice(0, 40),
+          nota: String(c.nota || "").slice(0, 4000),
+          atualizado: agora,
+        };
+        const i = lista.findIndex((x) => x.id === cid);
+        if (i >= 0) lista[i] = { ...lista[i], ...reg, id: cid };
+        else lista.push({ ...reg, criado: agora });
+        await clientes.setJSON("lista", lista);
+      }
       return resposta({ ok: true });
     }
 

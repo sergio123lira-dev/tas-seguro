@@ -197,6 +197,8 @@ const payload = l => ({
   id: l.id, etapa: l.etapa, motivo: l.motivo, proxima: l.proxima, nota: l.nota, valor: l.valor, arquivado: l.arq,
   fu: FU_DIAS.filter(d => l.fu['d' + d]),
   dados: { nome: l.nome, tel: l.tel, cidade: l.cidade, produto: l.produto, origem: l.origem },
+  // Cotação fechada também cadastra o cliente na aba Clientes
+  ...(['fechado','posvenda'].includes(l.etapa) ? { cliente: { nome: l.nome, tel: l.tel, email: l.email, seguro: l.tipo, veiculo: l.modelo, placa: l.placa, valor: l.valor, nota: l.nota } } : {}),
 });
 
 function parado(l) { return ABERTAS.includes(l.etapa) && (Date.now() - new Date(l.alterado)) > DIA; }
