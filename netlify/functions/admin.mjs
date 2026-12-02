@@ -100,7 +100,10 @@ export default async (req, context) => {
       const meta = await lerMeta();
       const itens = subs
         .filter((s) => !s.form_name || s.form_name === "cotacao")
-        .map((s) => ({ id: s.id, numero: s.number, criado: s.created_at, dados: s.data || {}, ...(meta[s.id] || {}) }));
+        .map((s) => {
+          const { dados: corrigidos, ...resto } = meta[s.id] || {};
+          return { id: s.id, numero: s.number, criado: s.created_at, ...resto, dados: { ...(s.data || {}), ...(corrigidos || {}) } };
+        });
       return resposta({ itens });
     }
 
@@ -118,7 +121,12 @@ export default async (req, context) => {
       const historico = Array.isArray(antes.historico) ? antes.historico.slice(-49) : [];
       if (mudou) historico.push({ de: atual, para: etapa, quando: agora });
       const fu = Array.isArray(corpo.fu) ? corpo.fu.map(Number).filter((d) => FOLLOW.includes(d)) : (antes.fu || []);
+      // correções de nome, telefone, cidade, produto e origem (sobrepõem os dados do formulário)
+      const c = corpo.dados;
+      const limpo = (v) => String(v ?? "").trim().slice(0, 120);
+      const dados = c ? { nome: limpo(c.nome), tel: limpo(c.tel), cidade: limpo(c.cidade), produto: limpo(c.produto), origem_meio: limpo(c.origem) } : antes.dados;
       meta[id] = {
+        ...(dados ? { dados } : {}),
         etapa,
         status: PARA_LEGADO[etapa],
         motivo: etapa === "perdido" ? motivo : "",
