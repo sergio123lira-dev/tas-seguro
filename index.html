@@ -1,11 +1,19 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Tás Seguro: corretora de seguros em Recife. Carro, moto, vida, residencial, empresarial, viagem, saúde e muito mais. Peça sua cotação."><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/icones/favicon.svg"><link rel="apple-touch-icon" href="/icones/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website"><meta property="og:site_name" content="Tás Seguro"><meta property="og:title" content="Tás Seguro · Cotação rápida, sem papelada"><meta property="og:description" content="Corretora de seguros em Recife. Seguro de moto, carro e muito mais. Peça sua cotação."><meta property="og:url" content="https://tasseguro.com.br/"><meta property="og:image" content="https://tasseguro.com.br/icones/compartilhar.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><script>
 (function(){
   var KEY='tas-origem', DIAS=30*86400000;
-  var MEIOS={google:'google',facebook:'meta',meta:'meta',instagram:'instagram',ig:'instagram',c2:'c2',indicacao:'indicacao'};
+  function origemDe(src, meio){
+    src=(src||'').toLowerCase(); meio=(meio||'').toLowerCase();
+    if(src==='instagram'||src==='ig'){ return meio==='bio' ? 'ig-bio' : meio==='story' ? 'ig-story' : 'instagram'; }
+    if(src==='google'){ return meio==='gmn' ? 'gmn' : 'google'; }
+    if(src==='facebook'||src==='fb'||src==='meta') return 'meta';
+    if(src==='c2') return 'c2';
+    if(src==='indicacao') return 'indicacao';
+    return src || 'outro';
+  }
   function capturar(){
     var p=new URLSearchParams(location.search), src=p.get('utm_source'), g=p.get('gclid'), f=p.get('fbclid');
     if(!src && !g && !f) return;
-    var o={origem: src ? (MEIOS[src.toLowerCase()] || src.toLowerCase()) : (g ? 'google' : 'meta'), meio: p.get('utm_medium')||'', campanha: p.get('utm_campaign')||'', conteudo: p.get('utm_content')||'', quando: Date.now()};
+    var o={origem: src ? origemDe(src, p.get('utm_medium')) : (g ? 'google' : 'meta'), meio: p.get('utm_medium')||'', campanha: p.get('utm_campaign')||'', conteudo: p.get('utm_content')||'', quando: Date.now()};
     try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){}
   }
   function lida(){
