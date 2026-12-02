@@ -89,22 +89,25 @@ export default async (req, context) => {
   const clientes = getStore({ name: "clientes", consistency: "strong" });
   const lerClientes = async () => (await clientes.get("lista", { type: "json" })) || [];
 
+  const cotacoes = async () => {
+    const subs = [];
+    for (let p = 1; p <= 30; p++) {
+      const lote = await api(`/sites/${siteId}/submissions?per_page=100&page=${p}`);
+      subs.push(...lote);
+      if (lote.length < 100) break;
+    }
+    const meta = await lerMeta();
+    return subs
+      .filter((s) => !s.form_name || s.form_name === "cotacao")
+      .map((s) => {
+        const { dados: corrigidos, ...resto } = meta[s.id] || {};
+        return { id: s.id, numero: s.number, criado: s.created_at, ...resto, dados: { ...(s.data || {}), ...(corrigidos || {}) } };
+      });
+  };
+
   try {
     if (acao === "listar") {
-      const subs = [];
-      for (let p = 1; p <= 30; p++) {
-        const lote = await api(`/sites/${siteId}/submissions?per_page=100&page=${p}`);
-        subs.push(...lote);
-        if (lote.length < 100) break;
-      }
-      const meta = await lerMeta();
-      const itens = subs
-        .filter((s) => !s.form_name || s.form_name === "cotacao")
-        .map((s) => {
-          const { dados: corrigidos, ...resto } = meta[s.id] || {};
-          return { id: s.id, numero: s.number, criado: s.created_at, ...resto, dados: { ...(s.data || {}), ...(corrigidos || {}) } };
-        });
-      return resposta({ itens });
+      return resposta({ itens: await cotacoes() });
     }
 
     if (acao === "salvar") {
@@ -168,7 +171,32 @@ export default async (req, context) => {
     }
 
     if (acao === "clientes_listar") {
-      return resposta({ clientes: await lerClientes() });
+      // Cada cotação do site já é um cliente; cadastros manuais continuam na lista
+      const manuais = await lerClientes();
+      const porId = new Map(manuais.map((c) => [c.id, c]));
+      const doSite = (await cotacoes()).map((i) => {
+        const d = i.dados || {};
+        const id = `cot-${i.id}`;
+        const base = {
+          id,
+          nome: d.nome || "Sem nome",
+          tel: d.tel || "",
+          email: d.email || "",
+          seguro: d.tipo || "",
+          veiculo: [d.modelo, d.ano].filter(Boolean).join(" "),
+          placa: String(d.placa || "").toUpperCase(),
+          status: PARA_LEGADO[i.etapa || DE_LEGADO[i.status] || "novo"] || "novo",
+          valor: i.valor || "",
+          nota: i.nota || "",
+          origem: d.origem_meio || "",
+          criado: i.criado,
+        };
+        // Se já houve edição manual desse cliente, ela prevalece
+        return porId.has(id) ? { ...base, ...porId.get(id), id } : base;
+      });
+      const idsSite = new Set(doSite.map((c) => c.id));
+      const soManuais = manuais.filter((c) => !idsSite.has(c.id));
+      return resposta({ clientes: [...doSite, ...soManuais] });
     }
 
     if (acao === "cliente_salvar") {
