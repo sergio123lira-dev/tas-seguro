@@ -957,7 +957,7 @@ $('form').addEventListener('submit', async e => {
   const naClaude = !!(window.claude && typeof window.claude.use === 'function');
   if (!naClaude) {
     try {
-      const or = tasOrigem(); $('f-origem').value = or.origem; $('f-meio').value = or.origem || ''; $('f-campanha').value = or.campanha || ''; $('f-conteudo').value = or.conteudo || ''; const fd = new FormData($('form'));
+      const or = tasOrigem(); $('f-origem').value = or.origem; $('f-meio').value = or.origem || ''; $('f-campanha').value = or.campanha || or.meio || ''; $('f-conteudo').value = or.conteudo || ''; const fd = new FormData($('form'));
       fd.set('tel', fmtTel(d.tel)); fd.set('tipo', outros ? d.tipo : d.tipo === 'carro' ? 'Carro' : 'Moto'); if (outros) { ['modelo','ano','placa','uso','fipe','idade'].forEach(k => fd.delete(k)); } else { fd.delete('produto'); fd.delete('detalhes'); } fd.set('enviado_em', new Date().toLocaleString('pt-BR'));
       const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fd).toString() });
       salvo = res.ok;
