@@ -10,3 +10,46 @@
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
     X-Frame-Options = "DENY"
+
+# Atalhos para os links de origem: tasseguro.com.br/indicacao vira /?utm_source=indicacao
+[[redirects]]
+  from = "/bio"
+  to = "/?utm_source=instagram&utm_medium=bio"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/story"
+  to = "/?utm_source=instagram&utm_medium=story"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/meta"
+  to = "/?utm_source=meta"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/google"
+  to = "/?utm_source=google"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/gmn"
+  to = "/?utm_source=google&utm_medium=gmn"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/c2"
+  to = "/?utm_source=c2"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/indicacao"
+  to = "/?utm_source=indicacao"
+  status = 302
+  force = true
