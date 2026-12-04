@@ -202,13 +202,13 @@ const ORIGENS = {direto:'Direto',site:'Site','ig-bio':'Instagram · Bio','ig-sto
 // Canais: agrupam as origens no filtro (o detalhe continua no cartão)
 const CANAIS = {instagram:'Instagram',google:'Google',meta:'Meta Ads',parceiros:'Parceiros',indicacao:'Indicação',direto:'Direto / site'};
 const canalDe = o => ({'ig-bio':'instagram','ig-story':'instagram',instagram:'instagram',google:'google',gmn:'google','google-organico':'google',meta:'meta',c2:'parceiros',parceiro:'parceiros',indicacao:'indicacao'})[o] || 'direto';
-const PRODUTOS = {moto:'Moto',carro:'Carro',rc:'Responsabilidade civil',medico_rc:'RC médico',saude:'Saúde e odonto',empresarial:'Empresarial',vida:'Vida',residencial:'Residencial',viagem:'Viagem',outro:'Outro'};
+const PRODUTOS = {moto:'Moto',carro:'Carro',rc:'Responsabilidade civil',medico_rc:'Médicos (RC Profissional)',saude:'Saúde e odonto',empresarial:'Empresarial',vida:'Vida',residencial:'Residencial',viagem:'Viagem',outro:'Outro'};
 const MOTIVOS = {preco:'Preço',ja_tem:'Já tem seguro',nao_respondeu:'Não respondeu',cobertura:'Cobertura',outro:'Outro'};
 const DE_LEGADO = {novo:'novo',contato:'atendimento',enviada:'enviada',fechado:'fechado',perdido:'perdido'};
 const FU_DIAS = [1, 3, 7];
 const DIA = 864e5;
 const nomeEtapa = k => (ETAPAS.find(e => e[0] === k) || [0,'—'])[1];
-const produtoDe = t => { const s = String(t || '').toLowerCase(); if (s.includes('moto')) return 'moto'; if (s.includes('auto') || s.includes('carro')) return 'carro'; if (s.includes('vida')) return 'vida'; if (s.includes('residen')) return 'residencial'; if (s.includes('viagem')) return 'viagem'; if (s.includes('responsabilidade')) return 'rc'; if (s.includes('saúde') || s.includes('saude') || s.includes('odonto')) return 'saude'; if (s.includes('empresa')) return 'empresarial'; return 'outro'; };
+const produtoDe = t => { const s = String(t || '').toLowerCase(); if (s.includes('moto')) return 'moto'; if (s.includes('auto') || s.includes('carro')) return 'carro'; if (s.includes('vida')) return 'vida'; if (s.includes('residen')) return 'residencial'; if (s.includes('viagem')) return 'viagem'; if (s.includes('médic') || s.includes('medic')) return 'medico_rc'; if (s.includes('responsabilidade')) return 'rc'; if (s.includes('saúde') || s.includes('saude') || s.includes('odonto')) return 'saude'; if (s.includes('empresa')) return 'empresarial'; return 'outro'; };
 
 let leads = [], editando = null, token = null, sessao = false;
 try { token = sessionStorage.getItem('tas-admin'); } catch (e) {}
