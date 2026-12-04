@@ -198,7 +198,10 @@ const opts = (obj, sel) => Object.entries(obj).map(([k,v]) => `<option value="${
 /* ---------- Dados do funil ---------- */
 const ETAPAS = [['novo','Novo'],['qualificado','Qualificado'],['atendimento','Em atendimento'],['cotando','Cotando'],['enviada','Cotação enviada'],['fechado','Fechado'],['perdido','Perdido'],['posvenda','Pós-venda']];
 const ABERTAS = ['novo','qualificado','atendimento','cotando','enviada'];
-const ORIGENS = {direto:'Direto',site:'Site','ig-bio':'Instagram · Bio','ig-story':'Instagram · Story',instagram:'Instagram (outros)',meta:'Meta Ads',c2:'C2 Motos (QR)',google:'Google (anúncio)',gmn:'Google Meu Negócio','google-organico':'Google orgânico',indicacao:'Indicação',outro:'Outro',nao:'Não informada'};
+const ORIGENS = {direto:'Direto',site:'Site','ig-bio':'Instagram · Bio','ig-story':'Instagram · Story',instagram:'Instagram (outros)',meta:'Meta Ads',c2:'C2 Motos (QR)',parceiro:'Parceiro',google:'Google (anúncio)',gmn:'Google Meu Negócio','google-organico':'Google orgânico',indicacao:'Indicação',outro:'Outro',nao:'Não informada'};
+// Canais: agrupam as origens no filtro (o detalhe continua no cartão)
+const CANAIS = {instagram:'Instagram',google:'Google',meta:'Meta Ads',parceiros:'Parceiros',indicacao:'Indicação',direto:'Direto / site'};
+const canalDe = o => ({'ig-bio':'instagram','ig-story':'instagram',instagram:'instagram',google:'google',gmn:'google','google-organico':'google',meta:'meta',c2:'parceiros',parceiro:'parceiros',indicacao:'indicacao'})[o] || 'direto';
 const PRODUTOS = {moto:'Moto',carro:'Carro',medico_rc:'RC médico',vida:'Vida',residencial:'Residencial',viagem:'Viagem',outro:'Outro'};
 const MOTIVOS = {preco:'Preço',ja_tem:'Já tem seguro',nao_respondeu:'Não respondeu',cobertura:'Cobertura',outro:'Outro'};
 const DE_LEGADO = {novo:'novo',contato:'atendimento',enviada:'enviada',fechado:'fechado',perdido:'perdido'};
@@ -282,7 +285,7 @@ function passa(l) {
   const busca = $('busca').value.trim().toLowerCase();
   if ($('fArq').checked !== l.arq) return false;
   if (busca && ![l.nome, l.tel, l.cidade, l.placa, l.modelo].some(v => String(v || '').toLowerCase().includes(busca))) return false;
-  if ($('fOrigem').value && l.origem !== $('fOrigem').value) return false;
+  if ($('fOrigem').value && canalDe(l.origem) !== $('fOrigem').value) return false;
   if ($('fProduto').value && l.produto !== $('fProduto').value) return false;
   if ($('fParado').checked && !parado(l)) return false;
   return true;
@@ -314,7 +317,7 @@ function render() {
   window.__all = leads;
 }
 function preencherFiltros() {
-  $('fOrigem').innerHTML = '<option value="">Todas as origens</option>' + opts(ORIGENS, '');
+  $('fOrigem').innerHTML = '<option value="">Todos os canais</option>' + opts(CANAIS, '');
   $('fProduto').innerHTML = '<option value="">Todos os produtos</option>' + opts(PRODUTOS, '');
 }
 

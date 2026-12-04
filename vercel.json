@@ -1,22 +1,66 @@
 {
-  "regions": ["gru1"],
+  "regions": [
+    "gru1"
+  ],
   "headers": [
     {
       "source": "/admin/(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "Cache-Control", "value": "no-store" },
-        { "key": "X-Frame-Options", "value": "DENY" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
       ]
     }
   ],
   "redirects": [
-    { "source": "/bio", "destination": "/?utm_source=instagram&utm_medium=bio", "permanent": false },
-    { "source": "/story", "destination": "/?utm_source=instagram&utm_medium=story", "permanent": false },
-    { "source": "/meta", "destination": "/?utm_source=meta", "permanent": false },
-    { "source": "/google", "destination": "/?utm_source=google", "permanent": false },
-    { "source": "/gmn", "destination": "/?utm_source=google&utm_medium=gmn", "permanent": false },
-    { "source": "/c2", "destination": "/?utm_source=c2", "permanent": false },
-    { "source": "/indicacao", "destination": "/?utm_source=indicacao", "permanent": false }
+    {
+      "source": "/bio",
+      "destination": "/?utm_source=instagram&utm_medium=bio",
+      "permanent": false
+    },
+    {
+      "source": "/story",
+      "destination": "/?utm_source=instagram&utm_medium=story",
+      "permanent": false
+    },
+    {
+      "source": "/meta",
+      "destination": "/?utm_source=meta",
+      "permanent": false
+    },
+    {
+      "source": "/google",
+      "destination": "/?utm_source=google",
+      "permanent": false
+    },
+    {
+      "source": "/gmn",
+      "destination": "/?utm_source=google&utm_medium=gmn",
+      "permanent": false
+    },
+    {
+      "source": "/c2",
+      "destination": "/?utm_source=c2",
+      "permanent": false
+    },
+    {
+      "source": "/indicacao",
+      "destination": "/?utm_source=indicacao",
+      "permanent": false
+    },
+    {
+      "source": "/p/:nome",
+      "destination": "/?utm_source=parceiro&utm_campaign=:nome",
+      "permanent": false
+    }
   ]
 }
