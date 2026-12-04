@@ -259,7 +259,7 @@ $('f-login').addEventListener('submit', async e => {
     token = j.token; try { sessionStorage.setItem('tas-admin', token); } catch (e) {}
     $('senha').value = ''; abrir();
   } catch (x) {
-    m.textContent = x.message === 'login' ? 'E-mail ou senha incorretos.' : x.message === 'config' ? 'A área do corretor ainda não foi configurada no Netlify (variáveis ADMIN_EMAIL, ADMIN_SENHA e NETLIFY_TOKEN).' : 'Não foi possível entrar agora. Tente de novo.';
+    m.textContent = x.message === 'login' ? 'E-mail ou senha incorretos.' : x.message === 'config' ? 'A área do corretor ainda não está configurada na Vercel (variáveis ADMIN_EMAIL e ADMIN_SENHA_1).' : 'Não foi possível entrar agora. Tente de novo.';
     m.hidden = false;
   }
   b.disabled = false; b.textContent = 'Entrar';
@@ -273,7 +273,7 @@ async function carregar() {
     leads = (j.itens || []).map(lead).sort((a, b) => String(b.criado).localeCompare(String(a.criado)));
     render();
   } catch (x) {
-    if (x.message !== 'sessao') $('board').innerHTML = '<p class="empty">Não foi possível carregar as cotações. Confira o NETLIFY_TOKEN nas variáveis do Netlify.</p>';
+    if (x.message !== 'sessao') $('board').innerHTML = '<p class="empty">Não foi possível carregar as cotações. Clique em Atualizar; se continuar, avise.</p>';
   }
 }
 

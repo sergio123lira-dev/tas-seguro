@@ -223,6 +223,7 @@ export async function POST(req) {
       return resposta({ ok: true, id });
     }
   } catch (e) {
+    console.error("admin", acao, e);
     return resposta({ erro: "servidor", detalhe: String(e.message || e) }, 502);
   }
 
