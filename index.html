@@ -1447,23 +1447,11 @@ addEventListener('scroll', updBar, {passive:true}); updBar();
   const box = $('tas'), av = $('tas-av'), bal = $('tas-bal'), card = $('tas-card');
   const loop = $('tas-loop'), fala = $('tas-fala');
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let fechou = false; try { fechou = sessionStorage.getItem('tasBal') === '0'; } catch (e) {}
   if (typeof WHATSAPP !== 'undefined') $('tas-wa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Oi! Vim pelo site da Tás Seguro e quero fazer uma cotação. (origem: ' + tasOrigem().origem + ')');
   const semVideo = v => { v.style.visibility = 'hidden'; };
   loop.addEventListener('error', () => semVideo(loop));
   if (reduz) { loop.removeAttribute('autoplay'); loop.pause(); } else loop.play().catch(() => {});
-  const som = $('tas-som');
-  function previa() {
-    if (!card.hidden) return;
-    card.hidden = false; loop.pause();
-    fala.muted = true; fala.loop = true; som.hidden = false;
-    fala.currentTime = 0; fala.play().catch(() => {});
-  }
-  som.addEventListener('click', () => {
-    som.hidden = true; fala.loop = false; fala.muted = false;
-    fala.currentTime = 0; fala.play().catch(() => {});
-  });
-  if (!fechou) setTimeout(previa, 3000);
+  // O card do Tás só abre quando o cliente clica (não abre sozinho).
   function abrir() {
     bal.classList.remove('on'); card.hidden = false; loop.pause();
     $('tas-som').hidden = true; fala.loop = false; fala.muted = false;
