@@ -565,21 +565,6 @@ body.crm-mode header .links{display:none}
         </div>
         <button class="btn btn-main" type="submit" id="send">Enviar cotação</button>
         </div>
-        <div class="mc-calc" id="mc-calc" hidden><p style="font-weight:700;margin-top:18px">Consultando as seguradoras…</p><ul id="mc-steps"></ul></div>
-        <div id="mc-res" hidden>
-          <div class="mc-head"><p id="mc-hello"></p><div class="mc-planos" id="mc-planos" role="group" aria-label="Plano"><button type="button" data-p="completo" aria-pressed="true">Completo</button><button type="button" data-p="basico" aria-pressed="false">Roubo e furto</button></div></div>
-          <div class="mc-cob" id="mc-cob"></div>
-          <div class="mc-list" id="mc-list"></div>
-          <p class="mc-note" id="mc-base">Simulação com seguradoras fictícias e valores ilustrativos.</p>
-          <button type="button" class="mini-btn mc-back" id="mc-back">← Alterar dados</button>
-        </div>
-        <div id="mc-pay" hidden>
-          <div class="pay-top"><span class="mc-av" id="pay-av"></span><div><b id="pay-nm"></b><small id="pay-sub"></small></div><button type="button" class="mini-btn" id="pay-back">← Outras seguradoras</button></div>
-          <p style="font-weight:700;margin-top:18px">Como você quer pagar?</p>
-          <div class="pay-list" id="pay-list" role="radiogroup" aria-label="Forma de pagamento"></div>
-          <div class="pay-sum" id="pay-sum"></div>
-          <button type="button" class="btn btn-main" id="pay-ok" style="width:100%;margin-top:16px">Confirmar escolha</button>
-        </div>
         <p class="err" id="err" hidden></p>
         <div class="done" id="done" hidden></div>
         <p class="fine">Seus dados ficam com a Tás e são usados só para montar a sua cotação.</p>
@@ -776,43 +761,6 @@ const normTel = d => { d = String(d||'').replace(/\D/g,''); if (d.startsWith('55
 const fmtTel = d => { d = normTel(d); if (d.length <= 2) return d; if (d.length <= 7) return `(${d.slice(0,2)}) ${d.slice(2)}`; return d.length === 11 ? `(${d.slice(0,2)}) ${d.slice(2,3)} ${d.slice(3,7)}-${d.slice(7)}` : `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`; };
 $('tel').addEventListener('input', e => { e.target.value = fmtTel(e.target.value); });
 
-/* ================= MULTICÁLCULO (estimativa) ================= */
-// Seguradoras fictícias para demonstração. Troque pelas parceiras reais quando houver integração.
-const CIAS = [
-  {nome:'Litoral Seguros',     sig:'LT', cor:'#12b5a6', f:{moto:.97, carro:1.03}, extra:'Guincho sem limite de km', pag:{cartao:12, boleto:4, debito:10, pix:5}},
-  {nome:'Vértice Seguradora',  sig:'VT', cor:'#7a5cff', f:{moto:1.08, carro:.96}, extra:'Carro reserva por 15 dias', pag:{cartao:10, boleto:6, debito:10, pix:7}},
-  {nome:'Capibaribe Seguros',  sig:'CB', cor:'#ff8a3d', f:{moto:.86, carro:1.06}, extra:'Desconto para moto de trabalho', pag:{cartao:12, boleto:6, debito:12, pix:4}},
-  {nome:'Orbe Seguros',        sig:'OR', cor:'#3d6cf0', f:{moto:1.02, carro:1.00}, extra:'Vistoria digital pelo app', pag:{cartao:10, boleto:5, debito:12, pix:6}},
-  {nome:'Frevo Seguros',       sig:'FV', cor:'#e8456b', f:{moto:.93, carro:.99}, extra:'Assistência residencial grátis', pag:{cartao:12, boleto:3, debito:10, pix:5}}
-];
-const SEGURADORAS = { moto: CIAS.map(c => [c.nome, c.f.moto, c.sig]), carro: CIAS.map(c => [c.nome, c.f.carro, c.sig]) };
-const CIA = Object.fromEntries(CIAS.map(c => [c.nome, c]));
-const PLANOS = { completo:{nome:'Completo', f:1, cob:{moto:['Roubo e furto','Colisão e perda total','Danos a terceiros','Guincho 24h'], carro:['Roubo e furto','Colisão e perda total','Danos a terceiros','Guincho 24h','Carro reserva','Vidros']}},
-                 basico:{nome:'Roubo e furto', f:.48, cob:{moto:['Roubo e furto','Guincho 24h'], carro:['Roubo e furto','Guincho 24h']}} };
-const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const hashN = s => { let h = 7; for (const c of String(s)) h = (h*31 + c.charCodeAt(0)) % 100003; return h; };
-// Base: estudo IPSA + IPSM da TEx (Serasa Experian), referência setembro/2026 (publicado em 27/10/2026).
-// Índice = preço do seguro em % do valor do veículo, por região.
-const INDICE = {
-  recife:    {nome:'Região Metropolitana do Recife', carro:4.3, moto:7.5},
-  salvador:  {nome:'Salvador', carro:4.7, moto:8.7},
-  fortaleza: {nome:'Fortaleza', carro:3.3, moto:6.8},
-  brasil:    {nome:'média do estudo', carro:4.5, moto:8.0}
-};
-function regiao(cep){ const n = +String(cep).slice(0,5); if (n >= 50000 && n <= 56999) return 'recife'; if (n >= 40000 && n <= 48999) return 'salvador'; if (n >= 60000 && n <= 63999) return 'fortaleza'; return 'brasil'; }
-function calcular(d, plano){
-  const reg = INDICE[regiao(d.cep)];
-  let base = (+d.fipe) * reg[d.tipo] / 100;
-  base *= ({'Particular':1,'Trabalho / app':1.15,'Entregas':1.22})[d.uso] || 1;
-  const id = +d.idade; base *= id < 25 ? 1.25 : id <= 35 ? 1.05 : id <= 60 ? .97 : 1.05;
-  base *= PLANOS[plano].f;
-  return SEGURADORAS[d.tipo].map(([nome, f, sig]) => {
-    const j = 1 + ((hashN(nome + d.placa + d.modelo) % 7) - 3)/100;
-    const valor = Math.round(base * f * j / 5) * 5;
-    const franquia = plano === 'basico' ? 0 : Math.round((+d.fipe) * (d.tipo === 'moto' ? .08 : .05) * (.9 + (hashN(nome) % 25)/100) / 10) * 10;
-    const pag = CIA[nome].pag; return { seguradora:nome, sigla:sig, plano:PLANOS[plano].nome, valor, parcelas:pag.cartao, parcela: Math.round(valor/pag.cartao*100)/100, franquia, pag };
-  }).sort((a,b) => a.valor - b.valor);
-}
 const fipeIn = $('fipe');
 fipeIn.addEventListener('input', () => { const d = fipeIn.value.replace(/\D/g,'').slice(0,8); fipeIn.value = d ? 'R$ ' + (+d).toLocaleString('pt-BR') : ''; });
 
@@ -938,19 +886,6 @@ async function salvarLead(mut){
   await ref.set({ items: items.slice(-50), atualizado: new Date().toISOString() });
 }
 
-function renderRes(){
-  const ops = calcular(cur, curPlano);
-  cur.opcoes = ops;
-  $('mc-planos').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === curPlano));
-  { const r = INDICE[regiao(cur.cep)]; $('mc-base').textContent = `Simulação com seguradoras fictícias e valores ilustrativos, calculados a partir do índice IPSA + IPSM da TEx (setembro/2026): na ${r.nome}, o seguro de ${cur.tipo === 'moto' ? 'moto' : 'carro'} custa em média ${String(r[cur.tipo]).replace('.', ',')}% do valor do veículo por ano. O preço final é confirmado pela seguradora.`; }
-  $('mc-cob').innerHTML = PLANOS[curPlano].cob[cur.tipo].map(c => `<span>${c}</span>`).join('');
-  $('mc-list').innerHTML = ops.map((o,i) => `<div class="mc-op${i===0?' best':''}">
-    <span class="mc-av" style="background:${CIA[o.seguradora].cor}">${o.sigla}</span>
-    <div class="mc-nm"><b>${escH(o.seguradora)}</b><small>${o.franquia ? 'Franquia ' + brl(o.franquia) : 'Sem franquia'}</small><span class="mc-x">${escH(CIA[o.seguradora].extra)}</span></div>
-    <div class="mc-pr">${i===0?'<em>Melhor preço</em>':''}<b>${brl(o.valor)}<small>/ano</small></b><small>ou <strong>${o.parcelas}x de ${brl(o.parcela)}</strong> sem juros</small><span class="mc-pays"><i>Cartão</i><i>Boleto</i><i>Débito</i><i>PIX −${o.pag.pix}%</i></span></div>
-    <button type="button" class="btn btn-main mc-go" data-i="${i}">Escolher</button></div>`).join('');
-}
-
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const err = $('err'), done = $('done'), btn = $('send');
@@ -976,7 +911,13 @@ $('form').addEventListener('submit', async e => {
   const primeiro = d.nome.split(' ')[0];
   if (salvo) {
     done.classList.remove('bad');
-    done.innerHTML = `<b>Recebemos, ${escH(primeiro)}!</b> Um corretor da Tás vai te chamar no ${escH(fmtTel(d.tel))} com as melhores opções ${outros ? 'de seguro ' + escH(d.tipo.toLowerCase()) : 'para o seu ' + escH(d.modelo)}.`;
+    done.innerHTML = `<b>Recebemos, ${escH(primeiro)}!</b> Um corretor da Tás vai te chamar no ${escH(fmtTel(d.tel))} com as melhores opções ${outros ? 'de seguro ' + escH(d.tipo.toLowerCase()) : 'para o seu ' + escH(d.modelo)}. No horário comercial, a resposta costuma sair no mesmo dia.`;
+    const oque = outros ? 'seguro ' + d.tipo.toLowerCase() : 'seguro para o meu ' + d.modelo + (d.ano ? ' ' + d.ano : '');
+    const wl = document.createElement('a');
+    wl.className = 'btn btn-main'; wl.style.cssText = 'width:100%;margin-top:14px;color:#fff;justify-content:center;text-align:center;text-decoration:none';
+    wl.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Oi, Tás Seguro! Acabei de pedir cotação no site: ${oque}. Meu nome é ${d.nome}.`)}`;
+    wl.target = '_blank'; wl.rel = 'noopener'; wl.textContent = 'Quer adiantar? Fale agora no WhatsApp';
+    done.append(wl);
   } else {
     done.classList.add('bad');
     done.textContent = 'Não conseguimos registrar seu pedido agora. Tente de novo em instantes.';
@@ -984,67 +925,6 @@ $('form').addEventListener('submit', async e => {
   done.hidden = false; btn.disabled = false; btn.textContent = 'Enviar cotação';
   if (salvo) ['modelo','placa','email','fipe','cep','idade','detalhes'].forEach(id => { if ($(id)) $(id).value = ''; });
 });
-$('mc-planos').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; curPlano = b.dataset.p; renderRes(); });
-let escolhaOp = null, payForma = 'cartao', payN = {};
-function opcoesPag(o){
-  const p = o.pag;
-  return [
-    {k:'pix', nome:'PIX à vista', desc:`${p.pix}% de desconto`, max:1, total: Math.round(o.valor*(1-p.pix/100)*100)/100},
-    {k:'cartao', nome:'Cartão de crédito', desc:`até ${p.cartao}x sem juros`, max:p.cartao, total:o.valor},
-    {k:'debito', nome:'Débito em conta', desc:`até ${p.debito}x sem juros`, max:p.debito, total:o.valor},
-    {k:'boleto', nome:'Boleto', desc:`até ${p.boleto}x sem juros`, max:p.boleto, total:o.valor}
-  ];
-}
-function renderPay(){
-  const o = escolhaOp, ops = opcoesPag(o);
-  $('pay-av').textContent = o.sigla; $('pay-av').style.background = CIA[o.seguradora].cor;
-  $('pay-nm').textContent = o.seguradora;
-  $('pay-sub').textContent = `Plano ${o.plano} · ${brl(o.valor)}/ano · ${o.franquia ? 'franquia ' + brl(o.franquia) : 'sem franquia'}`;
-  $('pay-list').innerHTML = ops.map(p => { const n = payN[p.k] || p.max; return `<label class="pay-op${payForma===p.k?' on':''}"><input type="radio" name="payf" value="${p.k}" ${payForma===p.k?'checked':''}><div><b>${p.nome}${p.k==='pix'?'<span class="tag">−'+o.pag.pix+'%</span>':''}</b><small>${p.desc}</small></div>${p.max>1?`<select data-k="${p.k}" aria-label="Parcelas no ${p.nome}">${Array.from({length:p.max},(_,i)=>i+1).map(i=>`<option value="${i}" ${i===n?'selected':''}>${i}x de ${brl(p.total/i)}</option>`).join('')}</select>`:`<b>${brl(p.total)}</b>`}</label>`; }).join('');
-  const sel = ops.find(p => p.k === payForma), n = sel.max > 1 ? (payN[sel.k] || sel.max) : 1;
-  $('pay-sum').innerHTML = `<span>${sel.nome}${n>1?` · ${n}x sem juros`:''}</span><b>${n>1?`${n}x de ${brl(sel.total/n)}`:brl(sel.total)}</b>`;
-}
-$('mc-list').addEventListener('click', e => {
-  const b = e.target.closest('.mc-go'); if (!b) return;
-  escolhaOp = cur.opcoes[+b.dataset.i]; payForma = 'cartao'; payN = {};
-  $('mc-res').hidden = true; $('mc-pay').hidden = false; renderPay();
-});
-$('pay-list').addEventListener('change', e => {
-  if (e.target.name === 'payf') payForma = e.target.value;
-  if (e.target.dataset.k) { payN[e.target.dataset.k] = +e.target.value; payForma = e.target.dataset.k; }
-  renderPay();
-});
-$('pay-back').addEventListener('click', () => { $('mc-pay').hidden = true; $('mc-res').hidden = false; });
-$('pay-ok').addEventListener('click', async () => {
-  const o = escolhaOp, sel = opcoesPag(o).find(p => p.k === payForma), n = sel.max > 1 ? (payN[sel.k] || sel.max) : 1;
-  const pagamento = { forma: sel.nome, parcelas: n, valorParcela: Math.round(sel.total/n*100)/100, total: sel.total };
-  const btn = $('pay-ok'), done = $('done'); btn.disabled = true; btn.textContent = 'Enviando…';
-  const pagTxt = n > 1 ? `${sel.nome}, ${n}x de ${brl(sel.total/n)}` : `${sel.nome}, ${brl(sel.total)}`;
-  try {
-    await salvarLead(items => {
-      let it = items.find(x => x.id === cur.id);
-      if (!it) { it = { ...cur }; items.push(it); }
-      it.opcoes = cur.opcoes; it.escolha = { ...o, pagamento };
-    });
-    done.classList.remove('bad');
-    done.innerHTML = `<b>Prontinho!</b> Você escolheu <b>${escH(o.seguradora)}</b>, plano ${escH(o.plano)}, pagando no ${escH(pagTxt)}. Um corretor da Tás vai confirmar o valor final com a seguradora e falar com você no ${escH(fmtTel(cur.tel))}.`;
-    $('mc-pay').hidden = true;
-    const wmsg = `Olá, Tás Seguro! Fiz a cotação no site e escolhi ${o.seguradora}, plano ${o.plano}, estimado em ${brl(o.valor)}/ano.\nPagamento: ${pagTxt}\n\nNome: ${cur.nome}\nVeículo: ${cur.modelo} (${cur.ano})\nPlaca: ${cur.placa || 'não informada'}\nUso: ${cur.uso}\nOrigem: ${tasOrigem().origem}`;
-    const wl = document.createElement('a');
-    wl.className = 'btn btn-main'; wl.style.cssText = 'width:100%;margin-top:14px';
-    wl.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(wmsg)}`; wl.target = '_blank'; wl.rel = 'noopener';
-    wl.textContent = 'Continuar no WhatsApp com o corretor';
-    done.append(wl);
-    window.__ultimaCot = { ...cur, opcoes: cur.opcoes, escolha: { ...o, pagamento } };
-    done.insertAdjacentHTML('beforeend', ' <span style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn btn-glass" id="pdf-cli" style="flex:1">Baixar em PDF</button><button type="button" class="btn btn-glass" id="png-cli" style="flex:1">Baixar imagem</button></span> <button type="button" class="mini-btn" id="mc-new" style="margin-top:10px">Fazer outra cotação</button>');
-  } catch (x) {
-    done.classList.add('bad');
-    done.textContent = 'Não foi possível enviar pelo site agora. Fale com a gente pelo (81) 99791-6539.';
-  }
-  done.hidden = false; btn.disabled = false; btn.textContent = 'Confirmar escolha';
-});
-document.addEventListener('click', e => { if (!window.__ultimaCot) return; if (e.target.id === 'pdf-cli') baixarCotacao(window.__ultimaCot, 'pdf', e.target); if (e.target.id === 'png-cli') baixarCotacao(window.__ultimaCot, 'png', e.target); });
-document.addEventListener('click', e => { if (e.target.id === 'mc-new' || e.target.id === 'mc-back') { $('q-step1').hidden = false; $('mc-res').hidden = true; $('mc-pay').hidden = true; $('mc-calc').hidden = true; $('done').hidden = true; $('form').classList.remove('wide'); } });
 
 
 /* ================= PDF / PNG DA COTAÇÃO ================= */
@@ -1421,6 +1301,7 @@ addEventListener('scroll', updBar, {passive:true}); updBar();
 .tas-som{position:absolute;inset:auto 10px 10px 10px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:10px 12px;background:rgba(13,21,48,.78);color:#fff;font:700 14.5px var(--body);cursor:pointer;animation:tasPulse 1.6s ease-in-out infinite}
 @keyframes tasPulse{50%{transform:scale(1.03)}}
 @media (prefers-reduced-motion:reduce){.tas-som{animation:none}}
+.tas-ask[hidden]{display:none}
 .tas-ask{flex-basis:100%;border:1.5px solid var(--blue);background:#fff;color:var(--blue);font:700 14.5px var(--body);padding:10px 12px;border-radius:12px;cursor:pointer}
 .tas-chat{display:flex;flex-direction:column;height:min(460px,calc(100svh - 150px))}
 .tas-chat[hidden]{display:none}
@@ -1450,7 +1331,7 @@ addEventListener('scroll', updBar, {passive:true}); updBar();
     <div class="tas-media"><video id="tas-fala" poster="/icones/tas-capa.jpg" src="https://cms-toolkit-artifacts.artlist.io/content/-m-u-l-t-i_-t-o_-v-i-d-e-o-v1/media__8/-m-u-l-t-i_-t-o_-v-i-d-e-o-f681e78a-8f17-43a5-85a5-3c850be46f86.mp4?Expires=2109762868&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=eF5PtUfTxI8n4X5dU1QLTN2DZzhgpux4QNBxq0O4Ijc0QW1kdltL6csyVbxUAEfU8B3Y3qoTF2WDg~IkwufflR8w7j~9rEoMIO2fgqPtEq19g-4~-2BM4nXJTMPa1saDHRlDYWBwYXTkJ0l3QhuJnbcGAQyk8Zqh~NQSwq8vAyFC0Y6pB89WEYHymVc4xglOJsLobfD4gQqssRP80~C-J91D9zljqIL9zdk4IJsuOqbEEiQP9O4dik6RiXlyZkUyR3MV51~Z2zFwRMLIY11ykHA-Xrz0pxJtidwcjnFPRdW4EqCiLxzSGM92m2CwgdGFhgyl9Qee4FD2d6OBw714Ng__" playsinline preload="auto"></video><button type="button" class="tas-som" id="tas-som" hidden>🔊 Toque para ouvir o Tás</button></div>
     <div class="tas-card-b" id="tas-intro">
       <p><b>Oi, eu sou o Tás!</b> Cotação grátis, em várias seguradoras, sem papelada.</p>
-      <div class="tas-acts"><a class="tas-go" href="#cotar" id="tas-go">Fazer cotação</a><a class="tas-wa" id="tas-wa" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a><button type="button" class="tas-ask" id="tas-ask">💬 Tirar uma dúvida sobre seguro</button></div>
+      <div class="tas-acts"><a class="tas-go" href="#cotar" id="tas-go">Fazer cotação</a><a class="tas-wa" id="tas-wa" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a><button type="button" class="tas-ask" id="tas-ask" hidden>💬 Tirar uma dúvida sobre seguro</button></div>
     </div>
     <div class="tas-chat" id="tas-chat" hidden>
       <div class="tas-ch"><i></i><div><b>Tás · assistente virtual</b><small>IA da Tás Seguro · a equipe responde no WhatsApp</small></div></div>
