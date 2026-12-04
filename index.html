@@ -413,7 +413,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 calc(44px + env(safe-area
     <div class="cot-l">
       <span class="kick">Cotação</span>
       <h2>Pede aí. <span class="blue">É grátis.</span></h2>
-      <p>Escolha o seguro, deixe seus dados e um corretor da Tás te chama com as melhores opções.</p>
+      <p>Escolha o seguro, deixe seus dados e um especialista da Tás te chama com as melhores opções.</p>
       <ul>
         <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Sem compromisso e sem custo</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Comparamos várias seguradoras</li>
@@ -426,7 +426,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 calc(44px + env(safe-area
         <input type="hidden" name="enviado_em" value=""><input type="hidden" name="origem" id="f-origem" value=""><input type="hidden" name="origem_meio" id="f-meio" value=""><input type="hidden" name="campanha" id="f-campanha" value=""><input type="hidden" name="conteudo" id="f-conteudo" value="">
         <p hidden><label>Não preencha: <input name="bot-field"></label></p>
         <h2>Sua cotação em menos de 3 minutos</h2>
-        <p class="sub">Escolha o tipo de seguro, preencha seus dados e um corretor da Tás te chama com as melhores opções.</p>
+        <p class="sub">Escolha o tipo de seguro, preencha seus dados e um especialista da Tás te chama com as melhores opções.</p>
         <div class="seg" role="radiogroup" aria-label="Tipo de seguro">
           <input type="radio" name="tipo" id="t-moto" value="Moto" checked>
           <label for="t-moto">Moto</label>
@@ -754,7 +754,7 @@ $('form').addEventListener('submit', async e => {
   const primeiro = d.nome.split(' ')[0];
   if (salvo) {
     done.classList.remove('bad');
-    done.innerHTML = `<b>Recebemos, ${escH(primeiro)}!</b> Um corretor da Tás vai te chamar no ${escH(fmtTel(d.tel))} com as melhores opções ${outros ? 'de seguro ' + escH(d.tipo.toLowerCase()) : 'para o seu ' + escH(d.modelo)}. No horário comercial, a resposta costuma sair no mesmo dia.`;
+    done.innerHTML = `<b>Recebemos, ${escH(primeiro)}!</b> Um especialista da Tás vai te chamar no ${escH(fmtTel(d.tel))} com as melhores opções ${outros ? 'de seguro ' + escH(d.tipo.toLowerCase()) : 'para o seu ' + escH(d.modelo)}. No horário comercial, a resposta costuma sair no mesmo dia.`;
     const oque = outros ? 'seguro ' + d.tipo.toLowerCase() : 'seguro para o meu ' + d.modelo + (d.ano ? ' ' + d.ano : '');
     const wl = document.createElement('a');
     wl.className = 'btn btn-main'; wl.style.cssText = 'width:100%;margin-top:14px;color:#fff;justify-content:center;text-align:center;text-decoration:none';
