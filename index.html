@@ -151,6 +151,11 @@ header.scrolled{border-bottom-color:var(--line)}
 .sg-go span{transition:transform .2s}.sg:hover .sg-go span{transform:translateX(4px)}
 .sg-more{margin-top:28px;color:var(--soft)}.sg-more a{color:var(--blue);font-weight:700}
 .sg.wide{grid-column:1/-1}
+.susep{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding:12px 14px;border-radius:14px;background:var(--blue-50);color:var(--soft);font-size:14px;line-height:1.45}
+.susep svg{width:22px;height:22px;flex:none;color:var(--blue)}
+.susep b{color:var(--ink)}
+.sin-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:30px}
+.sin-cta small{color:var(--soft);font-size:14px}
 .sg.wide p{margin-top:8px}
 .sg.wide{background:linear-gradient(135deg,#eef4ff,#fff 70%);border-color:rgba(10,77,255,.35)}
 .sg.wide .sg-ic{background:var(--blue);color:#fff}
@@ -252,156 +257,14 @@ footer{border-top:1px solid var(--line);padding:44px 0 calc(44px + env(safe-area
 }
 
 /* área da corretora (mantém o visual escuro) */
-.crm,body.crm-mode{--bg:#05081a;--bg-2:#0b1130;--card:#0c1335;--panel-line:rgba(160,185,255,.18);--ink:#eef2ff;--soft:#a3aed3;--dim:#6f7aa3;--glow:#7fd0ff;--ok:#46d39a;--cyan:#3fb4ff}
-body.crm-mode{background:#05081a;color:#eef2ff}
-body.crm-mode header{background:rgba(5,8,26,.86)}
-body.crm-mode .logo{color:#eef2ff}
-.crm .btn-glass{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.2)}
-.crm .btn-main{background:linear-gradient(120deg,#3fb4ff,#4f7cf3)}
 
 .quote{transition:width .4s}
 .quote.wide{width:min(820px,100%)}
-.mc-calc ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
-.mc-calc li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--panel-line);font-weight:700}
-.mc-calc li i{margin-left:auto;font-style:normal;font-size:13px;color:var(--soft);font-weight:600}
-.mc-calc li i::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;border:2px solid var(--cyan);border-right-color:transparent;vertical-align:-1px;animation:spin .7s linear infinite}
-.mc-calc li.ok i{color:var(--ok)}
-.mc-calc li.ok i::before{animation:none;border:0;width:auto;height:auto;content:"✓";margin-right:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.mc-av{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 14px var(--display);color:#fff;background:linear-gradient(135deg,#26346e,#18214a);border:1px solid var(--panel-line)}
-.mc-av.sm{width:32px;height:32px;border-radius:9px;font-size:11px}
-.mc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
-.mc-head p{font-weight:700}
-.mc-planos{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:rgba(0,0,0,.3)}
-.mc-planos button{border:0;background:transparent;color:var(--soft);font-weight:700;font-size:14px;padding:9px 14px;border-radius:9px;cursor:pointer}
-.mc-planos button[aria-pressed="true"]{background:linear-gradient(120deg,var(--cyan),var(--blue));color:#fff}
-.mc-cob{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.mc-cob span{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(70,211,154,.12);color:#8ff3c9}
-.mc-list{display:grid;gap:8px;margin-top:16px}
-.mc-op{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--panel-line)}
-.mc-op.best{border-color:rgba(63,180,255,.65);background:linear-gradient(120deg,rgba(63,180,255,.14),rgba(255,255,255,.04))}
-.mc-nm{min-width:0}
-.mc-nm b{display:block}
-.mc-x{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:700;color:var(--glow);background:rgba(63,180,255,.12);padding:3px 8px;border-radius:999px}
-.mc-nm small,.mc-pr small{display:block;font-size:12.5px;color:var(--soft)}
-.mc-pr{text-align:right;font-variant-numeric:tabular-nums}
-.mc-pr b{font:800 20px var(--display);white-space:nowrap}
-.mc-pr b small{display:inline;font:600 12px var(--body);color:var(--soft);margin-left:2px}
-.mc-pr em{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--glow)}
-.mc-op .btn{padding:12px 18px;font-size:14.5px;width:auto;margin:0}
-.mc-op .btn:disabled{opacity:.5;cursor:default}
-.mc-note{font-size:12.5px;color:var(--dim);margin-top:12px}
-.mc-pr strong{color:var(--ink);font-weight:700}
 .fipe-hint{font-size:12px;color:var(--glow);line-height:1.35;min-height:0}
 .fipe-hint:empty{display:none}
-.mc-pays{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-top:6px}
-.mc-pays i{font-style:normal;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.07);color:var(--soft)}
-@media (max-width:620px){.mc-pays{justify-content:flex-start}}
-.pay-top{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
-.pay-top b{display:block;font-size:18px}
-.pay-top small{color:var(--soft);font-size:13.5px}
-.pay-top .mini-btn{margin-left:auto}
-.pay-list{display:grid;gap:8px;margin-top:10px}
-.pay-op{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1.5px solid var(--panel-line);cursor:pointer}
-.pay-op input[type=radio]{accent-color:#3fb4ff;width:18px;height:18px}
-.pay-op b{display:block}
-.pay-op small{color:var(--soft);font-size:13px}
-.pay-op select{font:600 14px var(--body);color:#fff;background:rgba(5,8,26,.7);border:1px solid var(--panel-line);border-radius:10px;padding:8px 10px}
-.pay-op.on{border-color:rgba(63,180,255,.7);background:rgba(63,180,255,.1)}
-.pay-op .tag{font-size:11px;font-weight:800;color:#8ff3c9;background:rgba(70,211,154,.14);padding:3px 8px;border-radius:999px;margin-left:6px}
-.pay-sum{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.25);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
-.pay-sum b{font:800 20px var(--display)}
-.mc-back{margin-top:10px}
-@media (max-width:620px){.mc-op{grid-template-columns:auto 1fr;}.mc-pr{text-align:left;grid-column:2}.mc-op .btn{grid-column:1/-1}}
-.crm-opts{display:grid;gap:6px;margin-top:6px}
-.crm-opts div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)}
-.crm-opts div.on{background:rgba(70,211,154,.14);color:#8ff3c9;font-weight:700}
 
 
-/* ============ CRM ============ */
-.imp-msg{margin:0 0 16px;padding:14px 18px;border-radius:14px;background:rgba(70,211,154,.12);border:1px solid rgba(70,211,154,.4);font-weight:600}
-.imp-msg.bad{background:rgba(255,90,120,.1);border-color:rgba(255,90,120,.45)}
-.crm th.ck,.crm td.ck{width:44px;padding-right:0}
-.crm input[type=checkbox]{width:18px;height:18px;accent-color:#3fb4ff;cursor:pointer}
-.bulk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;padding:12px 16px;border-radius:16px;background:rgba(63,180,255,.12);border:1px solid rgba(63,180,255,.45)}
-.bulk b{margin-right:auto;font-weight:700}
-.bulk.danger{background:rgba(255,90,120,.12);border-color:rgba(255,90,120,.5)}
-.act-btn{border:1px solid var(--panel-line);background:rgba(255,255,255,.06);color:var(--ink);font:700 14px var(--body);padding:9px 14px;border-radius:10px;cursor:pointer}
-.act-btn:hover{border-color:var(--cyan)}
-.act-btn.del{color:#ff9db0;border-color:rgba(255,90,120,.45)}
-.act-btn.del:hover{background:rgba(255,90,120,.14)}
-.act-btn.solid-del{background:#e8456b;color:#fff;border-color:#e8456b}
-.det-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--panel-line)}
-.det-confirm{margin-top:12px;padding:14px;border-radius:14px;background:rgba(255,90,120,.1);border:1px solid rgba(255,90,120,.45);display:grid;gap:10px}
-.det-confirm p{font-size:14.5px}
-.det-confirm div{display:flex;gap:8px;flex-wrap:wrap}
-.arq-tag{display:inline-block;margin-left:8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffcf7a;border:1px dashed rgba(255,190,80,.5);padding:2px 7px;border-radius:999px;vertical-align:2px}
-body.crm-mode>*:not(header):not(#crm-view):not(script){display:none!important}
-body.crm-mode header .links{display:none}
-.crm{position:relative;z-index:5;min-height:100vh;padding-block:110px 60px;background:radial-gradient(900px 400px at 100% 0%,#131f63,transparent 60%),var(--bg)}
-.crm-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:26px}
-.crm-top h1{font-size:clamp(30px,4vw,48px);font-weight:900;margin-top:12px}
-.crm-top p{color:var(--soft);margin-top:8px}
-.crm-actions{display:flex;flex-wrap:wrap;gap:10px}
-.crm-actions .btn{padding:12px 18px;font-size:15px}
-.crm-lock{padding:40px;border-radius:24px;background:var(--card);border:1px solid var(--panel-line);display:grid;gap:12px;justify-items:start}
-.crm-lock h2{font-size:26px;font-weight:800}
-.crm-lock p{color:var(--soft)}
-.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.kp div{padding:18px 20px;border-radius:20px;background:var(--card);border:1px solid var(--panel-line);display:grid;gap:4px;min-width:0}
-.kp span{font-size:13px;color:var(--soft);font-weight:600}
-.kp b{font:800 30px/1.1 var(--display);font-variant-numeric:tabular-nums}
-.kp small{font-size:13px;color:var(--ok);font-weight:700}
-.kp .hl{background:linear-gradient(150deg,rgba(63,180,255,.2),var(--card));border-color:rgba(63,180,255,.45)}
-@media (max-width:760px){.kp{grid-template-columns:repeat(2,1fr)}}
-.crm-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 14px}
-.crm-bar input{flex:1 1 260px;min-width:0;font:500 16px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--panel-line);border-radius:12px;padding:12px 14px}
-.crm-bar input:focus{outline:none;border-color:var(--cyan)}
-.fchips{display:flex;flex-wrap:wrap;gap:6px}
-.fchips button{border:1px solid var(--panel-line);background:transparent;color:var(--soft);font-weight:700;font-size:13.5px;padding:8px 12px;border-radius:999px;cursor:pointer}
-.fchips button[aria-pressed="true"]{background:rgba(63,180,255,.18);color:#fff;border-color:rgba(63,180,255,.6)}
-.fchips em{font-style:normal;opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
-.crm-grid{display:grid;grid-template-columns:1fr 380px;gap:14px;align-items:start}
-.crm-grid>*{min-width:0}
-@media (max-width:1000px){.crm-grid{grid-template-columns:1fr}}
-.crm-list{border-radius:20px;background:var(--card);border:1px solid var(--panel-line);overflow:hidden}
-.tblw{overflow-x:auto}
-.crm table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:780px}
-.crm th{text-align:left;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700;padding:12px 14px;border-bottom:1px solid var(--panel-line)}
-.crm td{padding:13px 14px;border-bottom:1px solid rgba(160,185,255,.08);white-space:nowrap;font-variant-numeric:tabular-nums}
-.crm tbody tr{cursor:pointer;transition:background .15s}
-.crm tbody tr:hover{background:rgba(255,255,255,.03)}
-.crm tbody tr.sel{background:rgba(63,180,255,.1)}
-.crm td b{font-weight:700}
-.crm td small{display:block;color:var(--dim);font-size:12.5px}
-.plate-s{font:800 12.5px var(--display);letter-spacing:.08em;padding:3px 7px;border-radius:5px;background:#fff;color:#10152a;border-top:3px solid #1f4fbf}
-.stt{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px}
-.stt::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.s-novo{color:#7fd0ff;background:rgba(63,180,255,.14)}
-.s-contato{color:#c3a6ff;background:rgba(150,110,255,.14)}
-.s-enviada{color:#ffcf7a;background:rgba(255,190,80,.13)}
-.s-fechado{color:#6fe3b0;background:rgba(70,211,154,.13)}
-.s-perdido{color:#9aa3bd;background:rgba(154,163,189,.12)}
-.crm-empty{padding:28px;color:var(--soft);text-align:center}
-.crm-det{position:sticky;top:90px;border-radius:20px;background:var(--card);border:1px solid var(--panel-line);padding:22px}
-.crm-hint{color:var(--soft)}
-.crm-det h3{font-size:22px;font-weight:800}
-.crm-det .when{color:var(--dim);font-size:13px;margin-top:4px}
-.crm-det dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:18px 0;font-size:14.5px}
-.crm-det dt{color:var(--dim);font-weight:600}
-.crm-det dd{margin:0;font-weight:600;word-break:break-word}
-.crm-det .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.mini-btn{border:1px solid var(--panel-line);background:rgba(255,255,255,.05);color:var(--ink);font-weight:700;font-size:12.5px;padding:5px 10px;border-radius:8px;cursor:pointer}
-.mini-btn:hover{border-color:var(--cyan)}
-.crm-det h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:18px 0 8px;font-family:var(--body);font-weight:700}
-.sbtns{display:flex;flex-wrap:wrap;gap:6px}
-.sbtns button{border:1px solid transparent;cursor:pointer}
-.sbtns button[aria-pressed="true"]{border-color:currentColor}
-.crm-det textarea,.crm-det input.val{width:100%;font:500 15px var(--body);color:var(--ink);background:rgba(5,8,26,.6);border:1px solid var(--panel-line);border-radius:12px;padding:12px;resize:vertical}
-.crm-det textarea{min-height:96px}
-.crm-det textarea:focus,.crm-det input.val:focus{outline:none;border-color:var(--cyan)}
-.crm-det .save{width:100%;margin-top:12px;padding:14px}
-.saved-note{font-size:13px;color:var(--ok);margin-top:8px;min-height:1.2em}
 .done.bad{background:rgba(255,120,140,.1);border-color:rgba(255,120,140,.4)}
 
 
@@ -413,9 +276,9 @@ body.crm-mode header .links{display:none}
   <div class="wrap nav">
     <a class="logo" href="#topo" aria-label="Tás Seguro, início"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00aaff"/><stop offset="1" stop-color="#0a4dff"/></linearGradient></defs><path d="M4.5 16 L14.5 25.5 L35 5.5" fill="none" stroke="url(#lgx)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="31" width="34" height="7" rx="3.5" fill="#0a4dff"/></svg><span>TÁS <b>SEGURO</b></span></a>
     <nav class="links" aria-label="Principal">
-      <a href="#seguros">Seguros</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a>
+      <a href="#seguros">Seguros</a><a href="#como">Como funciona</a><a href="#sinistro">Sinistro</a><a href="#duvidas">Dúvidas</a>
     </nav>
-    <div class="nav-r"><a class="btn btn-main" href="#cotar">Cotar agora</a><button type="button" class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button></div>
+    <div class="nav-r"><a class="btn btn-main" href="#cotar">Fazer cotação</a><button type="button" class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button></div>
   </div>
   <nav class="mmenu" id="mmenu" aria-label="Menu" hidden></nav>
 </header>
@@ -426,7 +289,7 @@ body.crm-mode header .links{display:none}
       <span class="kick">Corretora de seguros · Recife</span>
       <h1><span class="q" id="hq">Caiu de moto?</span><span class="grad">Tás seguro.</span></h1>
       <p class="lead">Carro, moto, casa, vida, empresa e muito mais. A gente compara várias seguradoras pra você e, quando precisa, atende na hora.</p>
-      <div class="cta"><a class="btn btn-main" href="#cotar">Fazer minha cotação</a><a class="btn btn-line" href="#seguros">Ver os seguros</a></div>
+      <div class="cta"><a class="btn btn-main" href="#cotar">Fazer cotação grátis</a><a class="btn btn-line" href="#seguros">Ver os seguros</a></div>
       <div class="trust">
         <span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Cotação grátis</span><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Várias seguradoras</span><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Atendimento pelo WhatsApp</span>
       </div>
@@ -535,7 +398,7 @@ body.crm-mode header .links{display:none}
 <section class="sec alt" id="como">
   <div class="wrap">
     <span class="kick">Como funciona</span>
-    <h2>Da cotação à apólice, sem sair do WhatsApp</h2>
+    <h2>Da cotação à apólice, sem papelada</h2>
     <div class="steps">
       <div class="st" data-rv><h3>Você pede a cotação</h3><p>Conta pra gente o que quer proteger, pelo formulário ou direto no WhatsApp.</p></div>
       <div class="st" data-rv><h3>A gente compara</h3><p>Cotamos em várias seguradoras e mostramos as melhores opções lado a lado.</p></div>
@@ -555,12 +418,13 @@ body.crm-mode header .links{display:none}
         <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Comparamos várias seguradoras</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Resposta pelo WhatsApp</li>
       </ul>
+      <p class="susep"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>Corretora registrada na <b>SUSEP</b> sob o nº <b>232152952</b>. Consulte em susep.gov.br.</span></p>
     </div>
     <form class="quote" id="form" name="cotacao" method="POST" novalidate>
         <input type="hidden" name="form-name" value="cotacao">
         <input type="hidden" name="enviado_em" value=""><input type="hidden" name="origem" id="f-origem" value=""><input type="hidden" name="origem_meio" id="f-meio" value=""><input type="hidden" name="campanha" id="f-campanha" value=""><input type="hidden" name="conteudo" id="f-conteudo" value="">
         <p hidden><label>Não preencha: <input name="bot-field"></label></p>
-        <h2>Peça sua cotação</h2>
+        <h2>Sua cotação em 1 minuto</h2>
         <p class="sub">Escolha o tipo de seguro, preencha seus dados e um corretor da Tás te chama com as melhores opções.</p>
         <div class="seg" role="radiogroup" aria-label="Tipo de seguro">
           <input type="radio" name="tipo" id="t-moto" value="Moto" checked>
@@ -594,6 +458,20 @@ body.crm-mode header .links{display:none}
   </div>
 </section>
 
+<section class="sec" id="sinistro">
+  <div class="wrap">
+    <span class="kick">Aconteceu um sinistro?</span>
+    <h2>Respira. <span class="blue">A Tás resolve com você.</span></h2>
+    <p class="sec-intro">Batida, roubo, furto, vazamento em casa: siga estes passos e chame a gente. Abrimos o sinistro na seguradora e acompanhamos até a indenização ou o conserto.</p>
+    <div class="steps">
+      <div class="st" data-rv><h3>Segurança primeiro</h3><p>Se houver feridos, ligue 192 (SAMU) ou 193 (Bombeiros). Em roubo ou risco, 190. Sinalize o local e não mexa em quem estiver machucado.</p></div>
+      <div class="st" data-rv><h3>Registre tudo</h3><p>Fotos do local e dos danos, placa e contato dos envolvidos e de testemunhas. Em roubo, furto ou acidente com vítima, faça o boletim de ocorrência.</p></div>
+      <div class="st" data-rv><h3>Fale com a Tás</h3><p>Chame a gente antes de mandar consertar ou fazer qualquer acordo. A gente abre o sinistro, diz quais documentos enviar e acompanha cada passo.</p></div>
+    </div>
+    <div class="sin-cta"><a class="btn btn-main" id="sin-wa" href="https://wa.me/5581997916539?text=Ol%C3%A1%2C%20T%C3%A1s%20Seguro!%20Preciso%20de%20ajuda%20com%20um%20sinistro." target="_blank" rel="noopener">Preciso de ajuda com um sinistro</a><small>Atendimento pelo WhatsApp (81) 99791-6539</small></div>
+  </div>
+</section>
+
 <section class="sec alt" id="duvidas">
   <div class="wrap faq">
     <div>
@@ -612,55 +490,6 @@ body.crm-mode header .links{display:none}
   </div>
 </section>
 
-<section class="crm" id="crm-view" hidden>
-  <div class="wrap">
-    <div class="crm-top">
-      <div>
-        <span class="kick"><i></i>Área da corretora</span>
-        <h1>Cotações recebidas</h1>
-        <p id="crm-sub">Todo mundo que pediu cotação pelo site, com os dados completos.</p>
-      </div>
-      <div class="crm-actions">
-        <label class="btn btn-glass" id="crm-imp-btn" for="crm-imp" hidden style="cursor:pointer">Importar do Netlify</label><input type="file" id="crm-imp" accept=".csv,text/csv" hidden>
-        <button class="btn btn-glass" id="crm-export" type="button" hidden>Exportar planilha</button>
-        <a class="btn btn-glass" href="#topo">Voltar ao site</a>
-      </div>
-    </div>
-
-    <div class="crm-lock" id="crm-lock" hidden>
-      <h2>Área restrita</h2>
-      <p>Só a equipe da Tás Seguro acessa as cotações.</p>
-      <a class="btn btn-main" href="#topo">Voltar ao site</a>
-    </div>
-
-    <div id="crm-app">
-      <p class="imp-msg" id="crm-imp-msg" hidden></p>
-      <div class="kp">
-        <div><span>Cotações</span><b id="k-tot">0</b></div>
-        <div><span>Novas, sem contato</span><b id="k-new">0</b></div>
-        <div><span>Em andamento</span><b id="k-and">0</b></div>
-        <div class="hl"><span>Fechadas</span><b id="k-fec">0</b><small id="k-tx"></small></div>
-      </div>
-      <div class="crm-bar">
-        <input id="crm-q" type="search" placeholder="Buscar por nome, telefone, placa ou modelo" aria-label="Buscar cotação">
-        <div class="fchips" id="crm-f" role="group" aria-label="Filtrar por status"></div>
-      </div>
-      <div class="bulk" id="crm-bulk" hidden></div>
-      <div class="crm-grid">
-        <div class="crm-list">
-          <div class="tblw"><table>
-            <thead><tr><th class="ck"><input type="checkbox" id="crm-all" aria-label="Selecionar todas as cotações da lista"></th><th>Data</th><th>Cliente</th><th>Seguro</th><th>Veículo</th><th>Placa</th><th>Seguradora escolhida</th><th>Status</th></tr></thead>
-            <tbody id="crm-rows"></tbody>
-          </table></div>
-          <p class="crm-empty" id="crm-empty">Carregando cotações…</p>
-        </div>
-        <aside class="crm-det" id="crm-det">
-          <p class="crm-hint">Selecione uma cotação para ver os dados completos.</p>
-        </aside>
-      </div>
-    </div>
-  </div>
-</section>
 
 
 <footer>
@@ -668,7 +497,7 @@ body.crm-mode header .links{display:none}
     <div>
       <a class="logo" href="#topo"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00aaff"/><stop offset="1" stop-color="#0a4dff"/></linearGradient></defs><path d="M4.5 16 L14.5 25.5 L35 5.5" fill="none" stroke="url(#lgz)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="31" width="34" height="7" rx="3.5" fill="#0a4dff"/></svg><span>TÁS <b>SEGURO</b></span></a>
       <small>Corretora de seguros registrada na SUSEP sob o nº 232152952</small>
-      <small>© 2026 Tás Seguro. Todos os direitos reservados. · <a href="#crm" id="lnk-crm" style="color:var(--dim)">Área da corretora</a></small>
+      <small>© 2026 Tás Seguro. Todos os direitos reservados.</small>
     </div>
     <div class="contact">
       <b>Fale com a gente</b>
@@ -679,7 +508,6 @@ body.crm-mode header .links{display:none}
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 // Troque pelo número real (DDI + DDD + número, só dígitos)
 const WHATSAPP = "5581997916539";
@@ -767,18 +595,23 @@ document.querySelectorAll('[data-produto]').forEach(a => a.addEventListener('cli
   const r = $(alvo); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true }));
   if (alvo === 't-outros') $('produto').value = p;
 }));
+// Links de campanha: tasseguro.com.br/medicos abre o formulário com o seguro já escolhido
+(function(){
+  const PROD = { medicos: 'Seguro para médicos (RC Profissional)', rc: 'Responsabilidade civil' };
+  const p = PROD[new URLSearchParams(location.search).get('produto')];
+  if (!p) return;
+  addEventListener('load', () => {
+    const r = $('t-outros'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true }));
+    $('produto').value = p;
+    setTimeout(() => $('cotar').scrollIntoView({ behavior: 'auto', block: 'start' }), 50);
+  });
+})();
 document.querySelectorAll('input[name="tipo"]').forEach(r => r.addEventListener('change', () => {
   formVeh = r.value === 'Carro' ? 'carro' : r.value === 'Outros' ? 'outros' : 'moto';
   aplicaTipo();
   if (window.__tasFlash) window.__tasFlash();
 }));
 /* ================= COTAÇÕES (banco de dados) ================= */
-let DB = null, USER = null, UID = null;
-const capsReady = (async () => {
-  if (!window.claude || typeof window.claude.use !== 'function') return;
-  try { DB = await window.claude.use('db'); } catch (e) {}
-  try { USER = await window.claude.use('user'); UID = USER ? await USER.id() : null; } catch (e) {}
-})();
 const escH = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normTel = d => { d = String(d||'').replace(/\D/g,''); if (d.startsWith('55') && d.length > 11) d = d.slice(2); return d.slice(0,11); };
 const fmtTel = d => { d = normTel(d); if (d.length <= 2) return d; if (d.length <= 7) return `(${d.slice(0,2)}) ${d.slice(2)}`; return d.length === 11 ? `(${d.slice(0,2)}) ${d.slice(2,3)} ${d.slice(3,7)}-${d.slice(7)}` : `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`; };
@@ -899,15 +732,6 @@ let cur = null, curPlano = 'completo';
 const cepIn = $('cep');
 cepIn.addEventListener('input', () => { let v = cepIn.value.replace(/\D/g,'').slice(0,8); if (v.length > 5) v = v.slice(0,5) + '-' + v.slice(5); cepIn.value = v; });
 
-async function salvarLead(mut){
-  await capsReady;
-  if (!DB || !UID) throw new Error('sem-banco');
-  const ref = DB.doc('leads/' + UID);
-  const snap = await ref.get();
-  const items = snap.exists && Array.isArray(snap.data().items) ? snap.data().items.map(x => ({...x})) : [];
-  mut(items);
-  await ref.set({ items: items.slice(-50), atualizado: new Date().toISOString() });
-}
 
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
@@ -920,17 +744,12 @@ $('form').addEventListener('submit', async e => {
   err.hidden = true; btn.disabled = true; btn.textContent = 'Enviando…';
   const lead = { ...d, id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), ts: new Date().toISOString(), origem: tasOrigem().origem };
   let salvo = false;
-  const naClaude = !!(window.claude && typeof window.claude.use === 'function');
-  if (!naClaude) {
     try {
       const or = tasOrigem(); $('f-origem').value = or.origem; $('f-meio').value = or.origem || ''; $('f-campanha').value = or.campanha || or.meio || ''; $('f-conteudo').value = or.conteudo || ''; const fd = new FormData($('form'));
       fd.set('tel', fmtTel(d.tel)); fd.set('tipo', outros ? d.tipo : d.tipo === 'carro' ? 'Carro' : 'Moto'); if (outros) { ['modelo','ano','placa','uso','fipe','idade'].forEach(k => fd.delete(k)); } else { fd.delete('produto'); fd.delete('detalhes'); } fd.set('enviado_em', new Date().toLocaleString('pt-BR'));
       const res = await fetch('/api/cotacao', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(fd)) });
       salvo = res.ok;
     } catch (x) {}
-  } else {
-    try { await Promise.race([salvarLead(items => items.push(lead)), new Promise((_, no) => setTimeout(() => no(new Error('tempo')), 8000))]); salvo = true; } catch (x) {}
-  }
   const primeiro = d.nome.split(' ')[0];
   if (salvo) {
     done.classList.remove('bad');
@@ -950,347 +769,6 @@ $('form').addEventListener('submit', async e => {
 });
 
 
-/* ================= PDF / PNG DA COTAÇÃO ================= */
-function desenharCotacao(r){
-  const W = 1240, H = 1754, M = 96;
-  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  const c = cv.getContext('2d');
-  const DISP = "'Unbounded', 'Arial Black', Arial, sans-serif", BODY = "'Figtree', Arial, sans-serif";
-  const NAVY='#070b1d', INK='#10162b', SOFT='#5c6480', LINE='#dde3f1', BLUE='#3d6cf0', CYAN='#3fb4ff', TINT='#eef2fd';
-  const money = v => (+v || 0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-  const rr = (x,y,w,h,rad) => { c.beginPath(); c.moveTo(x+rad,y); c.arcTo(x+w,y,x+w,y+h,rad); c.arcTo(x+w,y+h,x,y+h,rad); c.arcTo(x,y+h,x,y,rad); c.arcTo(x,y,x+w,y,rad); c.closePath(); };
-  const txt = (t, x, y, font, color, align='left') => { c.font = font; c.fillStyle = color; c.textAlign = align; c.textBaseline = 'alphabetic'; c.fillText(String(t), x, y); };
-  const fit = (t, font, max) => { c.font = font; t = String(t); while (t.length > 1 && c.measureText(t).width > max) t = t.slice(0,-2) + '…'; return t; };
-  const d = new Date(r.ts || Date.now());
-  const num = String(r.id || '').toUpperCase().slice(-6) || '------';
-  // fundo
-  c.fillStyle = '#ffffff'; c.fillRect(0,0,W,H);
-  // cabeçalho
-  const g = c.createLinearGradient(0,0,W,240); g.addColorStop(0,'#070b1d'); g.addColorStop(1,'#13206a');
-  c.fillStyle = g; c.fillRect(0,0,W,240);
-  c.fillStyle = BLUE; c.fillRect(0,240,W,8);
-  c.strokeStyle = CYAN; c.lineWidth = 15; c.lineCap = 'round'; c.lineJoin = 'round';
-  c.beginPath(); c.moveTo(M+6, 92); c.lineTo(M+40, 124); c.lineTo(M+104, 60); c.stroke();
-  c.fillStyle = '#4f7cf3'; rr(M, 146, 112, 18, 9); c.fill();
-  txt('TÁS', M+140, 132, `800 52px ${DISP}`, '#eef2ff');
-  c.font = `800 52px ${DISP}`; const wT = c.measureText('TÁS ').width;
-  txt('SEGURO', M+140+wT, 132, `800 52px ${DISP}`, '#7a9cff');
-  txt('Corretora de seguros auto e moto', M+142, 170, `500 24px ${BODY}`, '#a3aed3');
-  txt('Cotação de seguro', W-M, 112, `800 34px ${DISP}`, '#eef2ff', 'right');
-  txt(`Nº ${num}  ·  ${d.toLocaleDateString('pt-BR')} às ${d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`, W-M, 152, `500 24px ${BODY}`, '#a3aed3', 'right');
-  c.font = `700 22px ${BODY}`; const tag = r.tipo === 'carro' ? 'SEGURO AUTO' : 'SEGURO MOTO'; const tw = c.measureText(tag).width + 36;
-  c.fillStyle = 'rgba(63,180,255,.22)'; rr(W-M-tw, 172, tw, 40, 20); c.fill();
-  txt(tag, W-M-tw/2, 200, `700 22px ${BODY}`, '#9fdcff', 'center');
-  let y = 330;
-  const secao = t => { txt(t.toUpperCase(), M, y, `800 22px ${BODY}`, BLUE); c.fillStyle = LINE; c.fillRect(M, y+16, W-2*M, 2); y += 64; };
-  const pares = (lista, n = 2, larg = null) => {
-    const tot = W - 2*M, ws = larg || Array(n).fill(1/n);
-    for (let i = 0; i < lista.length; i += n) {
-      let x = M;
-      lista.slice(i, i+n).forEach((p, j) => { const col = tot * ws[j]; const x0 = x; x += col; if (!p) return; const xx = x0;
-        txt(p[0], xx, y, `500 22px ${BODY}`, SOFT);
-        let fs = 30, v = String(p[1] || '—'); c.font = `700 ${fs}px ${BODY}`; while (fs > 20 && c.measureText(v).width > col-24) { fs -= 1; c.font = `700 ${fs}px ${BODY}`; }
-        txt(fit(v, `700 ${fs}px ${BODY}`, col-24), xx, y+38, `700 ${fs}px ${BODY}`, INK); });
-      y += 82;
-    }
-    y += 22;
-  };
-  secao('Cliente');
-  pares([['Nome', r.nome]], 1);
-  pares([['Telefone / WhatsApp', fmtTel(r.tel)], ['E-mail', r.email || '—'], ['Idade do condutor', r.idade ? r.idade + ' anos' : '—']], 3, [.29, .5, .21]);
-  secao('Veículo');
-  pares([['Modelo', `${r.modelo || '—'} (${r.ano || '—'})`], ['Placa', r.placa || '—'], ['Valor FIPE informado', r.fipe ? money(r.fipe) : '—'], ['Uso', r.uso || '—'], ['CEP de pernoite', r.cep ? String(r.cep).replace(/(\d{5})(\d{3})/,'$1-$2') : '—']], 3);
-  const ops = Array.isArray(r.opcoes) ? r.opcoes : [];
-  if (ops.length) {
-    secao('Seguradoras comparadas');
-    const cx = [M+24, M+430, M+680]; const rh = 64;
-    c.fillStyle = TINT; rr(M, y-40, W-2*M, 58, 10); c.fill();
-    ['Seguradora','Plano','Franquia'].forEach((t,i) => txt(t, cx[i], y, `700 22px ${BODY}`, SOFT));
-    txt('Valor por ano', W-M-24, y, `700 22px ${BODY}`, SOFT, 'right');
-    y += 58;
-    ops.slice(0,6).forEach(o => {
-      const on = r.escolha && r.escolha.seguradora === o.seguradora && r.escolha.plano === o.plano;
-      if (on) { c.fillStyle = '#dce9ff'; rr(M, y-42, W-2*M, rh, 10); c.fill(); c.fillStyle = BLUE; c.fillRect(M, y-42, 8, rh); }
-      txt(o.seguradora, cx[0], y, `${on?800:600} 27px ${BODY}`, INK);
-      if (on) { c.font = `800 27px ${BODY}`; const w = c.measureText(o.seguradora).width; c.fillStyle = BLUE; rr(cx[0]+w+14, y-27, 118, 34, 17); c.fill(); txt('ESCOLHIDA', cx[0]+w+73, y-4, `800 17px ${BODY}`, '#ffffff', 'center'); }
-      txt(o.plano || '—', cx[1], y, `500 26px ${BODY}`, INK);
-      txt(o.franquia ? money(o.franquia) : 'Sem franquia', cx[2], y, `500 26px ${BODY}`, INK);
-      txt(money(o.valor), W-M-24, y, `800 27px ${BODY}`, INK, 'right');
-      c.fillStyle = LINE; c.fillRect(M, y+22, W-2*M, 2);
-      y += rh;
-    });
-    y += 26;
-  }
-  if (r.escolha) {
-    const e = r.escolha, p = e.pagamento, h = 184;
-    const gb = c.createLinearGradient(M, y, W-M, y+h); gb.addColorStop(0,'#070b1d'); gb.addColorStop(1,'#1a2b78');
-    c.fillStyle = gb; rr(M, y, W-2*M, h, 24); c.fill();
-    const preco = money(p ? p.total : e.valor);
-    c.font = `900 50px ${DISP}`; const pw = c.measureText(preco).width;
-    const livre = (W - 2*M) - 88 - pw - 40;
-    txt('OPÇÃO ESCOLHIDA', M+44, y+52, `800 21px ${BODY}`, '#7fd0ff');
-    let ts = 34; c.font = `800 ${ts}px ${DISP}`; while (ts > 22 && c.measureText(e.seguradora).width > livre) { ts -= 1; c.font = `800 ${ts}px ${DISP}`; }
-    txt(fit(e.seguradora, `800 ${ts}px ${DISP}`, livre), M+44, y+102, `800 ${ts}px ${DISP}`, '#eef2ff');
-    const pg = `Plano ${e.plano} · ` + (p ? (p.parcelas > 1 ? `${p.forma} · ${p.parcelas}x de ${money(p.valorParcela)}` : `${p.forma} · à vista`) : 'pagamento a combinar');
-    c.font = `500 22px ${BODY}`; const lw = c.measureText('total por ano').width;
-    let ps = 25; const livre2 = (W - 2*M) - 88 - lw - 40; c.font = `500 ${ps}px ${BODY}`; while (ps > 19 && c.measureText(pg).width > livre2) { ps -= 1; c.font = `500 ${ps}px ${BODY}`; }
-    txt(fit(pg, `500 ${ps}px ${BODY}`, livre2), M+44, y+146, `500 ${ps}px ${BODY}`, '#c3cdf0');
-    txt(preco, W-M-44, y+104, `900 50px ${DISP}`, CYAN, 'right');
-    txt('total por ano', W-M-44, y+144, `500 22px ${BODY}`, '#a3aed3', 'right');
-    y += h + 46;
-  }
-  // aviso
-  c.font = `500 21px ${BODY}`; c.fillStyle = SOFT; c.textAlign = 'left';
-  const aviso = 'Valores estimados com base no índice IPSA + IPSM da TEx (setembro/2026). O preço final, as coberturas e as condições são confirmados pela seguradora após a análise do perfil. Esta cotação não é uma apólice e não garante a contratação.';
-  let line = '', ly = y;
-  aviso.split(' ').forEach(w => { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > W-2*M) { c.fillText(line, M, ly); ly += 32; line = w; } else line = t; });
-  if (line) c.fillText(line, M, ly);
-  // rodapé
-  c.fillStyle = TINT; c.fillRect(0, H-110, W, 110);
-  c.fillStyle = BLUE; c.fillRect(0, H-110, W, 4);
-  txt('Tás Seguro', M, H-48, `800 26px ${DISP}`, INK);
-  txt('SUSEP nº 232152952   ·   WhatsApp (81) 99791-6539', W-M, H-48, `500 22px ${BODY}`, SOFT, 'right');
-  return cv;
-}
-async function baixarCotacao(r, formato, btn){
-  const orig = btn ? btn.textContent : '';
-  try {
-    if (btn) { btn.disabled = true; btn.textContent = formato === 'pdf' ? 'Gerando PDF…' : 'Gerando imagem…'; }
-    try { await Promise.all([document.fonts.load("800 52px 'Unbounded'"), document.fonts.load("500 24px 'Figtree'"), document.fonts.load("700 24px 'Figtree'")]); } catch (e) {}
-    const cv = desenharCotacao(r);
-    const base = `cotacao-tas-seguro-${(r.nome||'cliente').split(' ')[0].toLowerCase().normalize('NFD').replace(/[^a-z]/g,'') || 'cliente'}-${String(r.id||'').slice(-6)}`;
-    let data, filename;
-    if (formato === 'pdf') {
-      if (!window.jspdf) throw new Error('lib');
-      const pdf = new window.jspdf.jsPDF({ unit:'mm', format:'a4' });
-      pdf.addImage(cv.toDataURL('image/jpeg', .94), 'JPEG', 0, 0, 210, 297);
-      data = pdf.output('arraybuffer'); filename = base + '.pdf';
-    } else {
-      data = await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('png')), 'image/png'));
-      filename = base + '.png';
-    }
-    const dl = window.claude && await window.claude.use('downloads');
-    if (!dl) throw new Error('dl');
-    await dl.save({ filename, data });
-    if (btn) btn.textContent = 'Pronto';
-  } catch (e) {
-    if (btn) btn.textContent = 'Não foi possível gerar agora';
-  }
-  if (btn) setTimeout(() => { btn.disabled = false; btn.textContent = orig; }, 2500);
-}
-
-/* ================= CRM ================= */
-const STATUS = [['novo','Nova'],['contato','Em contato'],['enviada','Cotação enviada'],['fechado','Fechada'],['perdido','Perdida']];
-const SLABEL = Object.fromEntries(STATUS);
-let leadDocs = [], meta = {}, filtro = 'todos', busca = '', selKey = null, crmStarted = false, rowsCache = [], visCache = [], marcados = new Set(), confirmBulk = false, confirmDet = false, ocupado = false;
-const keyOf = (docId, itemId) => (docId + '~' + itemId).replace(/[^A-Za-z0-9_\-.~:@+]/g, '_');
-const dt = iso => { try { const d = new Date(iso); return { d: d.toLocaleDateString('pt-BR'), h: d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) }; } catch(e) { return {d:'',h:''}; } };
-
-function buildRows(){
-  const rows = [];
-  leadDocs.forEach(doc => { const items = (doc.data() || {}).items; if (Array.isArray(items)) items.forEach(it => { if (it && it.id) { const k = keyOf(doc.id, it.id); const m = meta[k] || {}; rows.push({ ...it, key: k, docId: doc.id, itemId: it.id, status: m.status || 'novo', nota: m.nota || '', valor: m.valor || '', arq: !!m.arquivado }); } }); });
-  rows.sort((a,b) => String(b.ts).localeCompare(String(a.ts)));
-  rowsCache = rows; return rows;
-}
-function renderCRM(){
-  const all = buildRows();
-  const ativos = all.filter(r => !r.arq), arquivados = all.filter(r => r.arq);
-  const n = s => ativos.filter(r => r.status === s).length;
-  $('k-tot').textContent = ativos.length; $('k-new').textContent = n('novo');
-  $('k-and').textContent = n('contato') + n('enviada'); $('k-fec').textContent = n('fechado');
-  const dec = n('fechado') + n('perdido');
-  $('k-tx').textContent = dec ? `${Math.round(n('fechado')/dec*100)}% das finalizadas` : '';
-  $('crm-f').innerHTML = [['todos','Todas', ativos.length], ...STATUS.map(([k,l]) => [k,l,n(k)]), ['arquivadas','Arquivadas', arquivados.length]].map(([k,l,c]) => `<button type="button" data-f="${k}" aria-pressed="${filtro===k}">${l}<em>${c}</em></button>`).join('');
-  const q = busca.toLowerCase();
-  const base = filtro === 'arquivadas' ? arquivados : ativos;
-  const vis = base.filter(r => (filtro === 'todos' || filtro === 'arquivadas' || r.status === filtro) && (!q || [r.nome,r.tel,r.placa,r.modelo,r.email].join(' ').toLowerCase().includes(q)));
-  visCache = vis;
-  const keys = new Set(all.map(r => r.key)); [...marcados].forEach(k => { if (!keys.has(k)) marcados.delete(k); });
-  $('crm-rows').innerHTML = vis.map(r => { const t = dt(r.ts); return `<tr data-k="${escH(r.key)}" class="${r.key===selKey?'sel':''}"><td class="ck"><input type="checkbox" data-ck="${escH(r.key)}" aria-label="Selecionar cotação de ${escH(r.nome)}" ${marcados.has(r.key)?'checked':''}></td><td>${t.d}<small>${t.h}</small></td><td><b>${escH(r.nome)}</b><small>${escH(fmtTel(r.tel))}</small></td><td>${(r.tipo==='carro'?'Auto':r.tipo==='moto'?'Moto':escH(r.tipo||'—'))}</td><td>${escH(r.modelo)}<small>${escH(r.ano)} · ${escH(r.uso)}</small></td><td>${r.placa?`<span class="plate-s">${escH(r.placa)}</span>`:'<small>—</small>'}</td><td>${r.escolha?`<b>${escH(r.escolha.seguradora)}</b><small>${escH(r.escolha.plano)} · ${r.escolha.pagamento?escH(r.escolha.pagamento.forma)+(r.escolha.pagamento.parcelas>1?' '+r.escolha.pagamento.parcelas+'x':''):brl(r.escolha.valor)+'/ano'}</small>`:'<small>não escolheu</small>'}</td><td><span class="stt s-${r.status}">${SLABEL[r.status]}</span>${r.arq?'<span class="arq-tag">Arquivada</span>':''}</td></tr>`; }).join('');
-  const allBox = $('crm-all'); const visMarc = vis.filter(r => marcados.has(r.key)).length;
-  allBox.checked = vis.length > 0 && visMarc === vis.length; allBox.indeterminate = visMarc > 0 && visMarc < vis.length;
-  $('crm-empty').hidden = vis.length > 0;
-  $('crm-empty').textContent = filtro === 'arquivadas' ? 'Nenhuma cotação arquivada.' : all.length ? 'Nenhuma cotação com esse filtro.' : 'Nenhuma cotação ainda. Assim que alguém enviar o formulário do site, ela aparece aqui.';
-  $('crm-export').hidden = !all.length;
-  renderBulk(); renderDet();
-}
-function renderBulk(){
-  const bar = $('crm-bulk'), sel = rowsCache.filter(r => marcados.has(r.key));
-  if (!sel.length) { bar.hidden = true; confirmBulk = false; return; }
-  bar.hidden = false;
-  const qt = sel.length, txt = qt === 1 ? '1 cotação' : `${qt} cotações`;
-  const algumaArq = sel.some(r => r.arq), algumaAtiva = sel.some(r => !r.arq);
-  bar.classList.toggle('danger', confirmBulk);
-  bar.innerHTML = confirmBulk
-    ? `<b>Excluir ${txt} de vez? Isso não pode ser desfeito.</b><button type="button" class="act-btn solid-del" data-bulk="del-ok"${ocupado?' disabled':''}>${ocupado?'Excluindo…':'Sim, excluir'}</button><button type="button" class="act-btn" data-bulk="cancel">Cancelar</button>`
-    : `<b>${txt} selecionada${qt>1?'s':''}</b>${algumaAtiva?'<button type="button" class="act-btn" data-bulk="arq">Arquivar</button>':''}${algumaArq?'<button type="button" class="act-btn" data-bulk="desarq">Desarquivar</button>':''}<button type="button" class="act-btn del" data-bulk="del">Excluir</button><button type="button" class="act-btn" data-bulk="clear">Limpar seleção</button>`;
-}
-function renderDet(){
-  const r = rowsCache.find(x => x.key === selKey), box = $('crm-det');
-  if (!r) { box.innerHTML = '<p class="crm-hint">Selecione uma cotação para ver os dados completos.</p>'; return; }
-  if (box.dataset.k === r.key && box.contains(document.activeElement) && /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName)) return;
-  box.dataset.k = r.key;
-  const t = dt(r.ts);
-  box.innerHTML = `<h3>${escH(r.nome)}</h3><p class="when">Pediu em ${t.d} às ${t.h} · origem: ${escH(r.origem||'Site')}</p>
-    <dl><dt>Telefone</dt><dd class="row">${escH(fmtTel(r.tel))} <button class="mini-btn" type="button" data-copy="${escH(r.tel)}">Copiar</button></dd>
-    <dt>E-mail</dt><dd>${escH(r.email) || '—'}</dd><dt>Seguro</dt><dd>${(r.tipo==='carro'?'Auto':r.tipo==='moto'?'Moto':escH(r.tipo||'—'))}</dd>${r.detalhes?`<dt>Detalhes</dt><dd>${escH(r.detalhes)}</dd>`:''}
-    <dt>Veículo</dt><dd>${escH(r.modelo)} (${escH(r.ano)})</dd><dt>Placa</dt><dd>${r.placa?`<span class="plate-s">${escH(r.placa)}</span>`:'—'}</dd><dt>Uso</dt><dd>${escH(r.uso)}</dd><dt>Valor FIPE</dt><dd>${r.fipe?brl(+r.fipe):'—'}</dd><dt>CEP</dt><dd>${escH(r.cep||'—')}</dd><dt>Condutor</dt><dd>${r.idade?escH(r.idade)+' anos':'—'}</dd></dl>
-    ${r.escolha&&r.escolha.pagamento?`<h4>Pagamento escolhido</h4><p style="font-weight:700">${escH(r.escolha.pagamento.forma)} · ${r.escolha.pagamento.parcelas>1?r.escolha.pagamento.parcelas+'x de '+brl(r.escolha.pagamento.valorParcela):brl(r.escolha.pagamento.total)}</p>`:''}<h4>Multicálculo (estimativa)</h4>${Array.isArray(r.opcoes)&&r.opcoes.length?`<div class="crm-opts">${r.opcoes.map(o=>`<div class="${r.escolha&&r.escolha.seguradora===o.seguradora?'on':''}"><span>${r.escolha&&r.escolha.seguradora===o.seguradora?'✓ ':''}${escH(o.seguradora)} · ${escH(o.plano)}</span><span>${brl(o.valor)}</span></div>`).join('')}</div>`:'<p class="crm-hint">Sem cálculo.</p>'}
-    <h4>Status</h4><div class="sbtns">${STATUS.map(([k,l]) => `<button type="button" class="stt s-${k}" data-s="${k}" aria-pressed="${r.status===k}">${l}</button>`).join('')}</div>
-    <h4>Valor da apólice fechada (R$)</h4><input class="val" id="crm-val" inputmode="decimal" placeholder="Ex.: 1.850,00" value="${escH(r.valor)}">
-    <h4>Anotações</h4><textarea id="crm-nota" placeholder="Ex.: ligou dia 05, quer franquia reduzida, retornar sexta">${escH(r.nota)}</textarea>
-    <button class="btn btn-main save" type="button" id="crm-save">Salvar anotações</button><p class="saved-note" id="crm-ok"></p>
-    <div class="det-acts"><button type="button" class="act-btn" id="crm-pdf">Baixar PDF</button><button type="button" class="act-btn" id="crm-png">Baixar PNG</button><button type="button" class="act-btn" id="crm-arq">${r.arq?'Desarquivar':'Arquivar'}</button><button type="button" class="act-btn del" id="crm-del">Excluir cotação</button></div>
-    ${confirmDet?`<div class="det-confirm"><p><b>Excluir a cotação de ${escH(r.nome)} de vez?</b> Isso não pode ser desfeito.</p><div><button type="button" class="act-btn solid-del" id="crm-del-ok"${ocupado?' disabled':''}>${ocupado?'Excluindo…':'Sim, excluir'}</button><button type="button" class="act-btn" id="crm-del-no">Cancelar</button></div></div>`:''}`;
-}
-async function saveMeta(r, patch){
-  const body = { status: r.status, nota: r.nota, valor: r.valor, arquivado: r.arq, ...patch, atualizado: new Date().toISOString() };
-  meta[r.key] = body; renderCRM();
-  try { await DB.doc('crm/' + r.key).set(body); if ($('crm-ok')) $('crm-ok').textContent = 'Salvo.'; }
-  catch (e) { if ($('crm-ok')) $('crm-ok').textContent = 'Não foi possível salvar agora. Tente de novo.'; }
-}
-async function arquivar(lista, valor){
-  for (const r of lista) {
-    const body = { status: r.status, nota: r.nota, valor: r.valor, ...(meta[r.key] || {}), arquivado: valor, atualizado: new Date().toISOString() };
-    meta[r.key] = body;
-    try { await DB.doc('crm/' + r.key).set(body); } catch (e) {}
-  }
-  renderCRM();
-}
-async function excluir(lista){
-  ocupado = true; renderBulk(); renderDet();
-  const porDoc = {};
-  lista.forEach(r => { (porDoc[r.docId] = porDoc[r.docId] || new Set()).add(r.itemId); });
-  let falhou = false;
-  for (const docId of Object.keys(porDoc)) {
-    try {
-      const ref = DB.doc('leads/' + docId), snap = await ref.get();
-      if (!snap.exists) continue;
-      const items = (snap.data().items || []).filter(it => !(it && porDoc[docId].has(it.id)));
-      await ref.set({ items, atualizado: new Date().toISOString() });
-    } catch (e) { falhou = true; }
-  }
-  for (const r of lista) { try { await DB.doc('crm/' + r.key).delete(); } catch (e) {} delete meta[r.key]; marcados.delete(r.key); }
-  if (lista.some(r => r.key === selKey)) selKey = null;
-  ocupado = false; confirmBulk = false; confirmDet = false;
-  renderCRM();
-  if (falhou) { $('crm-empty').hidden = false; $('crm-empty').textContent = 'Algumas cotações não puderam ser excluídas. Tente de novo.'; }
-}
-$('crm-view').addEventListener('change', e => {
-  if (e.target.id === 'crm-all') { visCache.forEach(r => e.target.checked ? marcados.add(r.key) : marcados.delete(r.key)); confirmBulk = false; renderCRM(); return; }
-  const k = e.target.dataset && e.target.dataset.ck; if (k) { e.target.checked ? marcados.add(k) : marcados.delete(k); confirmBulk = false; renderCRM(); }
-});
-$('crm-view').addEventListener('click', e => {
-  if (e.target.closest('td.ck, th.ck')) return;
-  const bk = e.target.closest('[data-bulk]');
-  if (bk) {
-    const sel = rowsCache.filter(r => marcados.has(r.key)), a = bk.dataset.bulk;
-    if (a === 'arq') { arquivar(sel.filter(r => !r.arq), true); marcados.clear(); }
-    else if (a === 'desarq') { arquivar(sel.filter(r => r.arq), false); marcados.clear(); }
-    else if (a === 'del') { confirmBulk = true; renderBulk(); }
-    else if (a === 'del-ok') { if (!ocupado) excluir(sel); }
-    else if (a === 'cancel') { confirmBulk = false; renderBulk(); }
-    else if (a === 'clear') { marcados.clear(); renderCRM(); }
-    return;
-  }
-  const tr = e.target.closest('tbody tr'); if (tr) { selKey = tr.dataset.k; confirmDet = false; $('crm-det').dataset.k = ''; renderCRM(); if (innerWidth < 1000) $('crm-det').scrollIntoView({behavior:'smooth'}); return; }
-  const f = e.target.closest('[data-f]'); if (f) { filtro = f.dataset.f; marcados.clear(); renderCRM(); return; }
-  const r = rowsCache.find(x => x.key === selKey); if (!r) return;
-  if (e.target.id === 'crm-pdf') { baixarCotacao(r, 'pdf', e.target); return; }
-  if (e.target.id === 'crm-png') { baixarCotacao(r, 'png', e.target); return; }
-  if (e.target.id === 'crm-arq') { $('crm-det').dataset.k = ''; arquivar([r], !r.arq); return; }
-  if (e.target.id === 'crm-del') { confirmDet = true; $('crm-det').dataset.k = ''; renderDet(); return; }
-  if (e.target.id === 'crm-del-no') { confirmDet = false; $('crm-det').dataset.k = ''; renderDet(); return; }
-  if (e.target.id === 'crm-del-ok') { if (!ocupado) excluir([r]); return; }
-  const sb = e.target.closest('[data-s]'); if (sb) { $('crm-det').dataset.k = ''; saveMeta(r, { status: sb.dataset.s }); return; }
-  if (e.target.id === 'crm-save') { saveMeta(r, { nota: $('crm-nota').value, valor: $('crm-val').value }); return; }
-  const cp = e.target.closest('[data-copy]'); if (cp) { navigator.clipboard.writeText(cp.dataset.copy).then(() => cp.textContent = 'Copiado').catch(() => cp.textContent = cp.dataset.copy); }
-});
-$('crm-q').addEventListener('input', e => { busca = e.target.value; renderCRM(); });
-$('crm-export').addEventListener('click', async () => {
-  const head = ['Data','Hora','Nome','Telefone','E-mail','Seguro','Modelo','Ano','Placa','Uso','Valor FIPE','CEP','Idade','Seguradora escolhida','Plano','Valor estimado','Pagamento','Status','Arquivada','Valor fechado','Anotações','Origem'];
-  const cell = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
-  const lines = rowsCache.map(r => { const t = dt(r.ts); return [t.d,t.h,r.nome,fmtTel(r.tel),r.email,(r.tipo==='carro'?'Auto':r.tipo==='moto'?'Moto':(r.tipo||'')),r.modelo,r.ano,r.placa,r.uso,r.fipe,r.cep,r.idade,r.escolha?r.escolha.seguradora:'',r.escolha?r.escolha.plano:'',r.escolha?r.escolha.valor:'',r.escolha&&r.escolha.pagamento?`${r.escolha.pagamento.forma} ${r.escolha.pagamento.parcelas}x de ${r.escolha.pagamento.valorParcela}`:'',SLABEL[r.status],r.arq?'Sim':'Não',r.valor,r.nota,r.origem].map(cell).join(';'); });
-  const csv = '﻿' + [head.map(cell).join(';'), ...lines].join('\r\n');
-  try { const dl = await window.claude.use('downloads'); if (!dl) throw 0; await dl.save({ filename: `cotacoes-tas-seguro-${new Date().toISOString().slice(0,10)}.csv`, data: csv }); } catch (e) {}
-});
-
-
-/* ---- importar planilha do Netlify ---- */
-function lerCSV(txt){
-  txt = txt.replace(/^﻿/, '');
-  const sep = (txt.split('\n')[0].match(/;/g) || []).length > (txt.split('\n')[0].match(/,/g) || []).length ? ';' : ',';
-  const rows = []; let row = [], cell = '', q = false;
-  for (let i = 0; i < txt.length; i++) {
-    const ch = txt[i];
-    if (q) { if (ch === '"') { if (txt[i+1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
-    else if (ch === '"') q = true;
-    else if (ch === sep) { row.push(cell); cell = ''; }
-    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && txt[i+1] === '\n') i++; row.push(cell); cell = ''; if (row.some(c => c.trim())) rows.push(row); row = []; }
-    else cell += ch;
-  }
-  row.push(cell); if (row.some(c => c.trim())) rows.push(row);
-  return rows;
-}
-const chave = h => norm(h).replace(/[^a-z0-9]/g, '');
-const hashS = t => { let h1 = 0x811c9dc5; for (const ch of t) { h1 ^= ch.charCodeAt(0); h1 = Math.imul(h1, 16777619) >>> 0; } return h1.toString(36); };
-function dataBR(v){
-  if (!v) return null;
-  const m = String(v).match(/(\d{2})\/(\d{2})\/(\d{4})[ ,]*(\d{2}):(\d{2})(?::(\d{2}))?/);
-  if (m) { const d = new Date(+m[3], +m[2]-1, +m[1], +m[4], +m[5], +(m[6]||0)); return isNaN(d) ? null : d.toISOString(); }
-  const d = new Date(v); return isNaN(d) ? null : d.toISOString();
-}
-async function importarNetlify(file){
-  const msg = $('crm-imp-msg'); msg.hidden = false; msg.classList.remove('bad'); msg.textContent = 'Importando…';
-  try {
-    const rows = lerCSV(await file.text());
-    if (rows.length < 2) throw new Error('vazio');
-    const H = rows[0].map(chave), idx = n => { for (const k of [].concat(n)) { const i = H.indexOf(k); if (i >= 0) return i; } return -1; };
-    const col = { nome: idx('nome'), tel: idx(['tel','telefone','whatsapp']), email: idx(['email','e-mail']), modelo: idx('modelo'), ano: idx('ano'), placa: idx('placa'), uso: idx('uso'),
-      fipe: idx('fipe'), cep: idx('cep'), idade: idx('idade'), tipo: idx('tipo'), enviado: idx(['enviadoem']), criado: idx(['createdat','datadecriacao','data']), id: idx(['id','submissionid']) };
-    if (col.nome < 0 || col.tel < 0) throw new Error('colunas');
-    const existentes = new Set(leadDocs.map(d => d.id));
-    let novos = 0, repetidos = 0;
-    for (const r of rows.slice(1)) {
-      const g = k => col[k] >= 0 ? String(r[col[k]] || '').trim() : '';
-      const nome = g('nome'), tel = normTel(g('tel'));
-      if (!nome && !tel) continue;
-      const ts = dataBR(g('enviado')) || dataBR(g('criado')) || new Date().toISOString();
-      const docId = 'nl-' + hashS((g('id') || '') + '|' + nome + '|' + tel + '|' + ts);
-      if (existentes.has(docId)) { repetidos++; continue; }
-      const tipoTxt = norm(g('tipo'));
-      const lead = { id: docId.slice(3), ts, origem: 'Site (Netlify)', nome, tel, email: g('email'), modelo: g('modelo'), ano: g('ano'), placa: g('placa').toUpperCase(), uso: g('uso'),
-        fipe: g('fipe').replace(/\D/g,''), cep: g('cep').replace(/\D/g,''), idade: g('idade').replace(/\D/g,''), tipo: tipoTxt.startsWith('carro') || tipoTxt.startsWith('auto') ? 'carro' : tipoTxt.startsWith('moto') ? 'moto' : g('tipo'), detalhes: g('detalhes') };
-      await DB.doc('leads/' + docId).set({ items: [lead], atualizado: new Date().toISOString() });
-      existentes.add(docId); novos++;
-    }
-    msg.textContent = novos ? `${novos} cotaç${novos === 1 ? 'ão importada' : 'ões importadas'} do Netlify${repetidos ? `. ${repetidos} já estava${repetidos === 1 ? '' : 'm'} no CRM` : ''}.` : (repetidos ? 'Todas as cotações dessa planilha já estavam no CRM.' : 'Nenhuma cotação encontrada na planilha.');
-  } catch (e) {
-    msg.classList.add('bad');
-    msg.textContent = e.message === 'colunas' ? 'Essa planilha não tem as colunas de nome e telefone. Use a exportação do formulário "cotacao" do Netlify.' : 'Não foi possível importar essa planilha. Confira se é o arquivo CSV exportado do Netlify.';
-  }
-  $('crm-imp').value = '';
-}
-$('crm-imp').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) importarNetlify(f); });
-
-async function startCRM(){
-  if (crmStarted) return; crmStarted = true;
-  await capsReady;
-  const ok = USER ? await USER.canEdit() : false;
-  if (!DB || !ok) { $('crm-lock').hidden = false; $('crm-app').hidden = true; $('crm-sub').textContent = ''; return; }
-  $('crm-imp-btn').hidden = false;
-  const timer = setTimeout(() => { $('crm-empty').textContent = 'Não deu para carregar as cotações agora. Elas aparecem aqui assim que a conexão voltar.'; }, 10000);
-  DB.collection('leads').onSnapshot(sn => { if (!sn.metadata.fromCache) clearTimeout(timer); leadDocs = sn.docs; renderCRM(); }, () => { clearTimeout(timer); $('crm-empty').textContent = 'Não foi possível carregar as cotações.'; });
-  DB.collection('crm').onSnapshot(sn => { const m = {}; sn.docs.forEach(d => m[d.id] = d.data()); meta = m; renderCRM(); }, () => {});
-}
-function route(){
-  const crm = location.hash === '#crm';
-  document.body.classList.toggle('crm-mode', crm);
-  $('crm-view').hidden = !crm;
-  if (crm) { scrollTo(0,0); startCRM(); }
-}
-addEventListener('hashchange', route); route();
-if (!(window.claude && window.claude.use) && $('lnk-crm')) $('lnk-crm').hidden = true;
 
 const bar = $('bar');
 function updBar(){ const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h>0 ? scrollY/h : 0})`; }

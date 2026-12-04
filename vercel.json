@@ -23,6 +23,16 @@
   ],
   "redirects": [
     {
+      "source": "/medicos",
+      "destination": "/?produto=medicos",
+      "permanent": false
+    },
+    {
+      "source": "/rc",
+      "destination": "/?produto=rc",
+      "permanent": false
+    },
+    {
       "source": "/bio",
       "destination": "/?utm_source=instagram&utm_medium=bio",
       "permanent": false
