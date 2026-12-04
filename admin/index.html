@@ -202,13 +202,13 @@ const ORIGENS = {direto:'Direto',site:'Site','ig-bio':'Instagram · Bio','ig-sto
 // Canais: agrupam as origens no filtro (o detalhe continua no cartão)
 const CANAIS = {instagram:'Instagram',google:'Google',meta:'Meta Ads',parceiros:'Parceiros',indicacao:'Indicação',direto:'Direto / site'};
 const canalDe = o => ({'ig-bio':'instagram','ig-story':'instagram',instagram:'instagram',google:'google',gmn:'google','google-organico':'google',meta:'meta',c2:'parceiros',parceiro:'parceiros',indicacao:'indicacao'})[o] || 'direto';
-const PRODUTOS = {moto:'Moto',carro:'Carro',medico_rc:'RC médico',vida:'Vida',residencial:'Residencial',viagem:'Viagem',outro:'Outro'};
+const PRODUTOS = {moto:'Moto',carro:'Carro',rc:'Responsabilidade civil',medico_rc:'RC médico',saude:'Saúde e odonto',empresarial:'Empresarial',vida:'Vida',residencial:'Residencial',viagem:'Viagem',outro:'Outro'};
 const MOTIVOS = {preco:'Preço',ja_tem:'Já tem seguro',nao_respondeu:'Não respondeu',cobertura:'Cobertura',outro:'Outro'};
 const DE_LEGADO = {novo:'novo',contato:'atendimento',enviada:'enviada',fechado:'fechado',perdido:'perdido'};
 const FU_DIAS = [1, 3, 7];
 const DIA = 864e5;
 const nomeEtapa = k => (ETAPAS.find(e => e[0] === k) || [0,'—'])[1];
-const produtoDe = t => { const s = String(t || '').toLowerCase(); if (s.includes('moto')) return 'moto'; if (s.includes('auto') || s.includes('carro')) return 'carro'; if (s.includes('vida')) return 'vida'; if (s.includes('residen')) return 'residencial'; if (s.includes('viagem')) return 'viagem'; if (s.includes('saúde') || s.includes('saude') || s.includes('médic')) return 'medico_rc'; return 'outro'; };
+const produtoDe = t => { const s = String(t || '').toLowerCase(); if (s.includes('moto')) return 'moto'; if (s.includes('auto') || s.includes('carro')) return 'carro'; if (s.includes('vida')) return 'vida'; if (s.includes('residen')) return 'residencial'; if (s.includes('viagem')) return 'viagem'; if (s.includes('responsabilidade')) return 'rc'; if (s.includes('saúde') || s.includes('saude') || s.includes('odonto')) return 'saude'; if (s.includes('empresa')) return 'empresarial'; return 'outro'; };
 
 let leads = [], editando = null, token = null, sessao = false;
 try { token = sessionStorage.getItem('tas-admin'); } catch (e) {}
@@ -218,7 +218,7 @@ const lead = i => {
   return {
     id: String(i.id), numero: i.numero, criado: i.criado, // id em texto: o cartão guarda o id como texto
     nome: d.nome || '', tel: d.tel || '', cidade: d.cidade || '',
-    produto: d.produto || produtoDe(d.tipo), origem: ORIGENS[d.origem_meio] ? d.origem_meio : (ORIGENS[d.origem] ? d.origem : 'nao'), origemTxt: d.origem || '',
+    produto: PRODUTOS[d.produto] ? d.produto : produtoDe(d.produto || d.tipo), origem: ORIGENS[d.origem_meio] ? d.origem_meio : (ORIGENS[d.origem] ? d.origem : 'nao'), origemTxt: d.origem || '',
     tipo: d.tipo || '', modelo: d.modelo || '', ano: d.ano || '', placa: (d.placa || '').toUpperCase(), email: d.email || '', uso: d.uso || '', fipe: d.fipe || '', cep: d.cep || '', idade: d.idade || '', detalhes: d.detalhes || '',
     etapa: i.etapa || DE_LEGADO[i.status] || 'novo', motivo: i.motivo || '', proxima: i.proxima || '',
     nota: i.nota || '', valor: i.valor || '', campanha: d.campanha || '',
