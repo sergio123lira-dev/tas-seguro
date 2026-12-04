@@ -213,10 +213,10 @@ try { token = sessionStorage.getItem('tas-admin'); } catch (e) {}
 const lead = i => {
   const d = i.dados || {}, fu = i.fu || [];
   return {
-    id: i.id, numero: i.numero, criado: i.criado,
+    id: String(i.id), numero: i.numero, criado: i.criado, // id em texto: o cartão guarda o id como texto
     nome: d.nome || '', tel: d.tel || '', cidade: d.cidade || '',
     produto: d.produto || produtoDe(d.tipo), origem: ORIGENS[d.origem_meio] ? d.origem_meio : (ORIGENS[d.origem] ? d.origem : 'nao'), origemTxt: d.origem || '',
-    tipo: d.tipo || '', modelo: d.modelo || '', ano: d.ano || '', placa: (d.placa || '').toUpperCase(), email: d.email || '',
+    tipo: d.tipo || '', modelo: d.modelo || '', ano: d.ano || '', placa: (d.placa || '').toUpperCase(), email: d.email || '', uso: d.uso || '', fipe: d.fipe || '', cep: d.cep || '', idade: d.idade || '', detalhes: d.detalhes || '',
     etapa: i.etapa || DE_LEGADO[i.status] || 'novo', motivo: i.motivo || '', proxima: i.proxima || '',
     nota: i.nota || '', valor: i.valor || '', campanha: d.campanha || '',
     fu: { d1: fu.includes(1), d3: fu.includes(3), d7: fu.includes(7) },
@@ -329,6 +329,7 @@ function abrirPainel(id, etapaInicial, erro = '') {
     <h2 style="font-size:16px;margin:0 0 4px">${esc(l.nome || 'Sem nome')}</h2>
     <div class="info">Pediu em ${fmtData(l.criado)} · nº ${esc(l.numero || '')}<br>
       Seguro: ${esc(l.tipo || '—')} · Veículo: ${esc(l.modelo || '—')}${l.ano ? ' (' + esc(l.ano) + ')' : ''}${l.placa ? ' · <span class="plate">' + esc(l.placa) + '</span>' : ''}<br>
+      ${[l.uso && 'Uso: ' + esc(l.uso), l.fipe && 'FIPE: ' + esc(l.fipe), l.cep && 'CEP: ' + esc(l.cep), l.idade && 'Condutor: ' + esc(l.idade) + ' anos'].filter(Boolean).join(' · ')}${(l.uso||l.fipe||l.cep||l.idade) ? '<br>' : ''}${l.detalhes ? 'Detalhes: ' + esc(l.detalhes) + '<br>' : ''}
       ${l.email ? 'E-mail: ' + esc(l.email) + '<br>' : ''}${d ? `<a href="https://wa.me/55${d}" target="_blank" rel="noopener">Abrir no WhatsApp</a>` : ''}</div>
     <label>Nome</label><input id="p-nome" value="${esc(l.nome)}">
     <label>Telefone</label><input id="p-tel" value="${esc(l.tel)}">
