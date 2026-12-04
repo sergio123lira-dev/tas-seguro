@@ -59,7 +59,7 @@ const resumo = (v) => {
   };
 };
 
-export default async function handler(req) {
+export async function POST(req) {
   if (req.method !== "POST") return resposta({ erro: "metodo" }, 405);
   if (!origemOk(req)) return resposta({ erro: "origem" }, 403);
 

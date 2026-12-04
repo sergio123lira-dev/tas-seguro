@@ -9,7 +9,7 @@ const resposta = (obj, status = 200) =>
 
 const limpo = (v, n = 200) => String(v ?? "").trim().slice(0, n);
 
-export default async function handler(req) {
+export async function POST(req) {
   if (req.method !== "POST") return resposta({ erro: "metodo" }, 405);
 
   let corpo = {};

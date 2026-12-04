@@ -77,7 +77,7 @@ const cotacoes = async () => {
   return rows.map(paraItem);
 };
 
-export default async function handler(req) {
+export async function POST(req) {
   if (req.method !== "POST") return resposta({ erro: "metodo" }, 405);
   const lista = usuarios();
   if (!lista.length || lista.some((u) => !u.senha)) return resposta({ erro: "config" }, 500);
