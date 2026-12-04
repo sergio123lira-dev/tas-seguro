@@ -1421,6 +1421,26 @@ addEventListener('scroll', updBar, {passive:true}); updBar();
 .tas-som{position:absolute;inset:auto 10px 10px 10px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:10px 12px;background:rgba(13,21,48,.78);color:#fff;font:700 14.5px var(--body);cursor:pointer;animation:tasPulse 1.6s ease-in-out infinite}
 @keyframes tasPulse{50%{transform:scale(1.03)}}
 @media (prefers-reduced-motion:reduce){.tas-som{animation:none}}
+.tas-ask{flex-basis:100%;border:1.5px solid var(--blue);background:#fff;color:var(--blue);font:700 14.5px var(--body);padding:10px 12px;border-radius:12px;cursor:pointer}
+.tas-chat{display:flex;flex-direction:column;height:min(460px,calc(100svh - 150px))}
+.tas-chat[hidden]{display:none}
+.tas-ch{display:flex;align-items:center;gap:10px;padding:12px 44px 12px 14px;border-bottom:1px solid var(--line)}
+.tas-ch i{width:38px;height:38px;border-radius:50%;flex:none;background:var(--blue) url(/icones/tas-avatar.jpg) center/cover}
+.tas-ch b{display:block;font-family:var(--display);font-size:15px;color:var(--ink)}
+.tas-ch small{color:var(--soft);font-size:12.5px}
+.tas-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg-2,#f4f6fb)}
+.tas-m{max-width:85%;padding:9px 12px;border-radius:14px;font-size:14.5px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word}
+.tas-m.ia{align-self:flex-start;background:#fff;color:var(--ink);border:1px solid var(--line);border-bottom-left-radius:4px}
+.tas-m.eu{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.tas-m.dig{color:var(--soft);font-style:italic}
+.tas-chips{display:flex;flex-wrap:wrap;gap:6px}
+.tas-chips button{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:6px 11px;font:600 13px var(--body);cursor:pointer}
+.tas-aviso{margin:0;padding:6px 14px 0;font-size:11.5px;color:var(--soft)}
+.tas-form{display:flex;gap:8px;padding:8px 12px 12px}
+.tas-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:15px var(--body);color:var(--ink)}
+.tas-form button{border:0;border-radius:12px;background:var(--blue);color:#fff;width:44px;font-size:18px;cursor:pointer}
+.tas-form button:disabled{opacity:.5}
+.tas-chat .tas-wa{display:block;margin:0 12px 10px;text-align:center;text-decoration:none;font-weight:700;font-size:14px;padding:9px;border-radius:12px}
 @media (max-width:600px){.tas{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}.tas-av{width:72px;height:72px}.tas-bal{font-size:14px;max-width:200px}}
 @media (prefers-reduced-motion:reduce){.tas-bal,.tas-av{transition:none}}
 </style>
@@ -1428,9 +1448,19 @@ addEventListener('scroll', updBar, {passive:true}); updBar();
   <div class="tas-card" id="tas-card" hidden role="dialog" aria-label="Tás, da Tás Seguro">
     <button type="button" class="tas-x" id="tas-card-x" aria-label="Fechar">&times;</button>
     <div class="tas-media"><video id="tas-fala" poster="/icones/tas-capa.jpg" src="https://cms-toolkit-artifacts.artlist.io/content/-m-u-l-t-i_-t-o_-v-i-d-e-o-v1/media__8/-m-u-l-t-i_-t-o_-v-i-d-e-o-f681e78a-8f17-43a5-85a5-3c850be46f86.mp4?Expires=2109762868&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=eF5PtUfTxI8n4X5dU1QLTN2DZzhgpux4QNBxq0O4Ijc0QW1kdltL6csyVbxUAEfU8B3Y3qoTF2WDg~IkwufflR8w7j~9rEoMIO2fgqPtEq19g-4~-2BM4nXJTMPa1saDHRlDYWBwYXTkJ0l3QhuJnbcGAQyk8Zqh~NQSwq8vAyFC0Y6pB89WEYHymVc4xglOJsLobfD4gQqssRP80~C-J91D9zljqIL9zdk4IJsuOqbEEiQP9O4dik6RiXlyZkUyR3MV51~Z2zFwRMLIY11ykHA-Xrz0pxJtidwcjnFPRdW4EqCiLxzSGM92m2CwgdGFhgyl9Qee4FD2d6OBw714Ng__" playsinline preload="auto"></video><button type="button" class="tas-som" id="tas-som" hidden>🔊 Toque para ouvir o Tás</button></div>
-    <div class="tas-card-b">
+    <div class="tas-card-b" id="tas-intro">
       <p><b>Oi, eu sou o Tás!</b> Cotação grátis, em várias seguradoras, sem papelada.</p>
-      <div class="tas-acts"><a class="tas-go" href="#cotar" id="tas-go">Fazer cotação</a><a class="tas-wa" id="tas-wa" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+      <div class="tas-acts"><a class="tas-go" href="#cotar" id="tas-go">Fazer cotação</a><a class="tas-wa" id="tas-wa" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a><button type="button" class="tas-ask" id="tas-ask">💬 Tirar uma dúvida sobre seguro</button></div>
+    </div>
+    <div class="tas-chat" id="tas-chat" hidden>
+      <div class="tas-ch"><i></i><div><b>Tás · assistente virtual</b><small>IA da Tás Seguro · a equipe responde no WhatsApp</small></div></div>
+      <div class="tas-msgs" id="tas-msgs" aria-live="polite">
+        <div class="tas-m ia">Oi! Sou o Tás 👋 Pode perguntar o que quiser sobre seguro: franquia, coberturas, sinistro, renovação…</div>
+        <div class="tas-chips" id="tas-chips"><button type="button">O que é franquia?</button><button type="button">Quanto custa um seguro?</button><button type="button">Bati o carro, e agora?</button></div>
+      </div>
+      <p class="tas-aviso">Você está falando com uma IA. Não envie CPF, cartão ou senhas.</p>
+      <form class="tas-form" id="tas-form"><input id="tas-in" maxlength="800" autocomplete="off" placeholder="Escreva sua dúvida" aria-label="Sua dúvida"><button type="submit" id="tas-env" aria-label="Enviar">→</button></form>
+      <a class="tas-wa" id="tas-wa2" href="#" target="_blank" rel="noopener">Falar com a equipe no WhatsApp</a>
     </div>
   </div>
   <div class="tas-bal" id="tas-bal" role="button" tabindex="0">
@@ -1451,6 +1481,38 @@ addEventListener('scroll', updBar, {passive:true}); updBar();
   const semVideo = v => { v.style.visibility = 'hidden'; };
   loop.addEventListener('error', () => semVideo(loop));
   if (reduz) { loop.removeAttribute('autoplay'); loop.pause(); } else loop.play().catch(() => {});
+  // ---- Chat com a IA (Tás) ----
+  const media = card.querySelector('.tas-media'), intro = $('tas-intro'), chat = $('tas-chat');
+  const msgs = $('tas-msgs'), form = $('tas-form'), inp = $('tas-in'), env = $('tas-env');
+  $('tas-wa2').href = $('tas-wa').href;
+  const hist = [];
+  const bolha = (txt, cls) => { const d = document.createElement('div'); d.className = 'tas-m ' + cls; d.textContent = txt; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; };
+  function modoChat() {
+    fala.pause(); media.hidden = true; intro.hidden = true; chat.hidden = false;
+    setTimeout(() => inp.focus(), 50);
+  }
+  function modoIntro() { media.hidden = false; intro.hidden = false; chat.hidden = true; }
+  async function perguntar(txt) {
+    txt = txt.trim(); if (!txt || env.disabled) return;
+    const chips = $('tas-chips'); if (chips) chips.remove();
+    bolha(txt, 'eu'); hist.push({ role: 'user', content: txt });
+    inp.value = ''; env.disabled = true;
+    const dig = bolha('Tás está digitando…', 'ia dig');
+    let resp = '';
+    try {
+      const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mensagens: hist.slice(-12) }) });
+      const j = await r.json().catch(() => ({}));
+      resp = j.texto || (j.erro === 'limite' ? 'Calma, muitas mensagens seguidas 😅 Espera um minutinho e manda de novo.' : '');
+    } catch (e) {}
+    if (!resp) resp = 'Não consegui responder agora. Fala com a equipe no WhatsApp (81) 99791-6539, que a gente te ajuda.';
+    resp = resp.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#+\s*/gm, '');
+    dig.remove(); bolha(resp, 'ia'); hist.push({ role: 'assistant', content: resp });
+    env.disabled = false; inp.focus();
+  }
+  $('tas-ask').addEventListener('click', modoChat);
+  form.addEventListener('submit', e => { e.preventDefault(); perguntar(inp.value); });
+  msgs.addEventListener('click', e => { const b = e.target.closest('.tas-chips button'); if (b) perguntar(b.textContent); });
+
   // O card do Tás só abre quando o cliente clica (não abre sozinho).
   function abrir() {
     bal.classList.remove('on'); card.hidden = false; loop.pause();
@@ -1458,7 +1520,7 @@ addEventListener('scroll', updBar, {passive:true}); updBar();
     fala.currentTime = 0; fala.play().catch(() => {});
   }
   function fechar() {
-    card.hidden = true; fala.pause();
+    card.hidden = true; fala.pause(); modoIntro();
     try { sessionStorage.setItem('tasBal', '0'); } catch (e) {}
     if (!reduz) loop.play().catch(() => {});
   }
