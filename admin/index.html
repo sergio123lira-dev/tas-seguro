@@ -445,7 +445,7 @@ const SEGUROS = ['Auto','Moto','Vida','Residencial','Empresarial','Viagem','Celu
 const STATUS_CLI = [['novo','Nova'],['contato','Em contato'],['enviada','Cotação enviada'],['fechado','Fechada'],['perdido','Perdida']];
 const SLC = Object.fromEntries(STATUS_CLI);
 const CAMPOS = [['nome','Nome','text'],['tel','Telefone','tel'],['email','E-mail','email'],['seguro','Seguro','text'],['veiculo','Veículo','text'],['placa','Placa','text'],['valor','Valor fechado (R$)','text']];
-const ERROS = { nome: 'Informe pelo menos o nome do cliente.', netlify: 'Não foi possível falar com o servidor. Tente de novo.' };
+const ERROS = { nome: 'Informe pelo menos o nome do cliente.', servidor: 'Não foi possível falar com o servidor. Tente de novo.' };
 function trocarAba(v) {
   view = v;
   $('view-cot').hidden = v !== 'cot'; $('view-cli').hidden = v !== 'cli';

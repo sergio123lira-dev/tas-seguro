@@ -1,11 +1,12 @@
 // Consulta de placa para o formulário de cotação da Tás Seguro.
 // Recebe a placa, consulta a API do Consulta de Placa (consultadeplaca.net) e devolve
 // só os dados do veículo (sem dados do proprietário).
-// Variável de ambiente necessária (Netlify > Configuração do projeto > Variáveis ambientais):
+// Variáveis de ambiente necessárias (Vercel > Settings > Environment Variables):
 //   CDP_API_KEY   chave da API do consultadeplaca.net (começa com cdp_live_ ou cdp_test_)
+//   DATABASE_URL  banco do Supabase (onde fica o cache)
 // Para economizar, cada placa consultada fica guardada por 30 dias e não é cobrada de novo.
-import { getStore } from "@netlify/blobs";
 import crypto from "node:crypto";
+import { query } from "../lib/db.js";
 
 const API = "https://consultadeplaca.net/api/v1/lookups";
 const DIAS_CACHE = 30;
@@ -22,8 +23,8 @@ const origemOk = (req) => {
   if (!o) return true; // alguns navegadores não mandam; o limite por IP segura
   try {
     const h = new URL(o).hostname;
-    return h === "tasseguro.com.br" || h === "www.tasseguro.com.br" || h.endsWith("--capable-salamander-93e5e1.netlify.app") ||
-      h === "capable-salamander-93e5e1.netlify.app" || h === "localhost" || h === "127.0.0.1";
+    return h === "tasseguro.com.br" || h === "www.tasseguro.com.br" || h.endsWith(".vercel.app") ||
+      h === "localhost" || h === "127.0.0.1";
   } catch {
     return false;
   }
@@ -58,7 +59,7 @@ const resumo = (v) => {
   };
 };
 
-export default async (req, context) => {
+export default async function handler(req) {
   if (req.method !== "POST") return resposta({ erro: "metodo" }, 405);
   if (!origemOk(req)) return resposta({ erro: "origem" }, 403);
 
@@ -68,16 +69,18 @@ export default async (req, context) => {
   } catch {}
   if (!/^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(placa)) return resposta({ erro: "placa-invalida" }, 422);
 
-  const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || "anon";
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "anon";
   if (passouLimite(ip)) return resposta({ erro: "muitas-consultas" }, 429);
 
   // já consultada nos últimos 30 dias? devolve sem cobrar de novo
-  let store = null;
   try {
-    store = getStore("placas");
-    const guardada = await store.get(placa, { type: "json" });
-    if (guardada && Date.now() - guardada.em < DIAS_CACHE * 864e5) return resposta({ ...guardada.dados, cache: true });
-  } catch {}
+    const { rows } = await query("select dados, em from placas where placa = $1", [placa]);
+    if (rows[0] && Date.now() - new Date(rows[0].em).getTime() < DIAS_CACHE * 864e5) {
+      return resposta({ ...rows[0].dados, cache: true });
+    }
+  } catch (e) {
+    console.log("consulta de placa: falha ao ler o cache:", String(e.message || e));
+  }
 
   const chave = process.env.CDP_API_KEY;
   if (!chave) { console.log("consulta de placa: variável CDP_API_KEY não encontrada"); return resposta({ erro: "sem-chave" }, 503); }
@@ -105,13 +108,18 @@ export default async (req, context) => {
   console.log("consulta de placa: resposta", r.status, corpo && (corpo.code || corpo.result));
   if (r.status !== 201 || !corpo) {
     const codigo = (corpo && corpo.code) || `http-${r.status}`;
-    console.log("consulta de placa falhou:", codigo); // aparece nos logs da função no Netlify
+    console.log("consulta de placa falhou:", codigo); // aparece nos logs da função na Vercel
     return resposta({ erro: codigo }, r.status === 429 ? 429 : 503);
   }
 
   const dados = corpo.result === "found" ? { encontrado: true, placa, ...resumo(corpo.vehicle) } : { encontrado: false, placa };
-  try { if (store) await store.setJSON(placa, { em: Date.now(), dados }); } catch {}
+  try {
+    await query(
+      "insert into placas (placa, dados, em) values ($1, $2, now()) on conflict (placa) do update set dados = excluded.dados, em = now()",
+      [placa, JSON.stringify(dados)],
+    );
+  } catch (e) {
+    console.log("consulta de placa: falha ao gravar o cache:", String(e.message || e));
+  }
   return resposta(dados);
-};
-
-export const config = { path: "/api/placa" };
+}

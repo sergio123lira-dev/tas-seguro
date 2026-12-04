@@ -1,19 +1,17 @@
-// Área do corretor da Tás Seguro: login, lista de cotações e CRM.
-// Variáveis de ambiente necessárias (Netlify > Configuração do projeto > Variáveis ambientais):
+// Área do corretor da Tás Seguro: login, lista de cotações, funil e clientes.
+// Variáveis de ambiente necessárias (Vercel > Settings > Environment Variables):
 //   ADMIN_EMAIL    e-mails que entram no painel, separados por vírgula
 //   ADMIN_SENHA_1  senha do 1º e-mail, ADMIN_SENHA_2 senha do 2º, e assim por diante
 //                  (ou ADMIN_SENHA: uma senha só para todos)
-//   NETLIFY_TOKEN  token de acesso pessoal do Netlify (User settings > Applications)
-import { getStore } from "@netlify/blobs";
+//   DATABASE_URL   banco do Supabase
 import crypto from "node:crypto";
+import { query } from "../lib/db.js";
 
-// Etapas do funil (mesmas do CRM de protótipo) e motivos de perda.
+// Etapas do funil e motivos de perda.
 const ETAPAS = ["novo", "qualificado", "atendimento", "cotando", "enviada", "fechado", "perdido", "posvenda"];
 const MOTIVOS = ["preco", "ja_tem", "nao_respondeu", "cobertura", "outro"];
 const FOLLOW = [1, 3, 7]; // dias após o envio da cotação
-// Status antigo (cotações salvas antes do funil) -> etapa nova
-const DE_LEGADO = { novo: "novo", contato: "atendimento", enviada: "enviada", fechado: "fechado", perdido: "perdido" };
-// Etapa nova -> status antigo (mantido para compatibilidade)
+// Etapa nova -> status antigo (mantido para compatibilidade com a tela)
 const PARA_LEGADO = { novo: "novo", qualificado: "contato", atendimento: "contato", cotando: "contato", enviada: "enviada", fechado: "fechado", perdido: "perdido", posvenda: "fechado" };
 
 const resposta = (obj, status = 200) =>
@@ -27,7 +25,7 @@ const usuarios = () =>
     .map((email, i) => ({ email, senha: process.env[`ADMIN_SENHA_${i + 1}`] || process.env.ADMIN_SENHA || "" }));
 
 const segredo = () =>
-  crypto.createHash("sha256").update(`${usuarios().map((u) => u.email + ":" + u.senha).join("|")}|${process.env.NETLIFY_TOKEN}|tas-admin`).digest();
+  crypto.createHash("sha256").update(`${usuarios().map((u) => u.email + ":" + u.senha).join("|")}|tas-admin`).digest();
 
 const assinar = (dados) => {
   const b = Buffer.from(JSON.stringify(dados)).toString("base64url");
@@ -54,19 +52,35 @@ const igual = (a, b) => {
   return crypto.timingSafeEqual(x, y);
 };
 
-async function api(caminho, opcoes = {}) {
-  const r = await fetch(`https://api.netlify.com/api/v1${caminho}`, {
-    ...opcoes,
-    headers: { Authorization: `Bearer ${process.env.NETLIFY_TOKEN}`, ...(opcoes.headers || {}) },
-  });
-  if (!r.ok) throw new Error(`netlify_${r.status}`);
-  return r.status === 204 ? null : r.json();
-}
+// Linha do banco -> formato que a tela do admin já usa
+const paraItem = (r) => ({
+  id: r.id,
+  numero: r.id,
+  criado: r.criado,
+  dados: { ...(r.dados || {}), ...(r.dados_corrigidos || {}) },
+  etapa: r.etapa,
+  status: PARA_LEGADO[r.etapa] || "novo",
+  motivo: r.motivo,
+  proxima: r.proxima,
+  enviadoEm: r.enviado_em || "",
+  fu: r.fu || [],
+  historico: r.historico || [],
+  nota: r.nota,
+  valor: r.valor,
+  arquivado: r.arquivado,
+  alterado: r.alterado || "",
+  atualizado: r.atualizado || "",
+});
 
-export default async (req, context) => {
+const cotacoes = async () => {
+  const { rows } = await query("select * from cotacoes order by criado desc");
+  return rows.map(paraItem);
+};
+
+export default async function handler(req) {
   if (req.method !== "POST") return resposta({ erro: "metodo" }, 405);
   const lista = usuarios();
-  if (!lista.length || lista.some((u) => !u.senha) || !process.env.NETLIFY_TOKEN) return resposta({ erro: "config" }, 500);
+  if (!lista.length || lista.some((u) => !u.senha)) return resposta({ erro: "config" }, 500);
 
   let corpo = {};
   try { corpo = await req.json(); } catch {}
@@ -83,39 +97,18 @@ export default async (req, context) => {
 
   if (!conferir(corpo.token)) return resposta({ erro: "sessao" }, 401);
 
-  const siteId = context?.site?.id || process.env.SITE_ID;
-  const store = getStore({ name: "crm", consistency: "strong" });
-  const lerMeta = async () => (await store.get("meta", { type: "json" })) || {};
-  const clientes = getStore({ name: "clientes", consistency: "strong" });
-  const lerClientes = async () => (await clientes.get("lista", { type: "json" })) || [];
-
-  const cotacoes = async () => {
-    const subs = [];
-    for (let p = 1; p <= 30; p++) {
-      const lote = await api(`/sites/${siteId}/submissions?per_page=100&page=${p}`);
-      subs.push(...lote);
-      if (lote.length < 100) break;
-    }
-    const meta = await lerMeta();
-    return subs
-      .filter((s) => !s.form_name || s.form_name === "cotacao")
-      .map((s) => {
-        const { dados: corrigidos, ...resto } = meta[s.id] || {};
-        return { id: s.id, numero: s.number, criado: s.created_at, ...resto, dados: { ...(s.data || {}), ...(corrigidos || {}) } };
-      });
-  };
-
   try {
     if (acao === "listar") {
       return resposta({ itens: await cotacoes() });
     }
 
     if (acao === "salvar") {
-      const meta = await lerMeta();
-      const id = String(corpo.id || "");
-      if (!id) return resposta({ erro: "id" }, 400);
-      const antes = meta[id] || {};
-      const atual = antes.etapa || DE_LEGADO[antes.status] || "novo";
+      const id = Number(corpo.id);
+      if (!Number.isInteger(id)) return resposta({ erro: "id" }, 400);
+      const { rows: [antes] } = await query("select * from cotacoes where id = $1", [id]);
+      if (!antes) return resposta({ erro: "nao-encontrada" }, 404);
+
+      const atual = antes.etapa;
       const etapa = ETAPAS.includes(corpo.etapa) ? corpo.etapa : atual;
       const motivo = MOTIVOS.includes(corpo.motivo) ? corpo.motivo : "";
       if (etapa === "perdido" && !motivo) return resposta({ erro: "motivo" }, 400);
@@ -127,53 +120,60 @@ export default async (req, context) => {
       // correções de nome, telefone, cidade, produto e origem (sobrepõem os dados do formulário)
       const c = corpo.dados;
       const limpo = (v) => String(v ?? "").trim().slice(0, 120);
-      const dados = c ? { nome: limpo(c.nome), tel: limpo(c.tel), cidade: limpo(c.cidade), produto: limpo(c.produto), origem_meio: limpo(c.origem) } : antes.dados;
-      meta[id] = {
-        ...(dados ? { dados } : {}),
-        etapa,
-        status: PARA_LEGADO[etapa],
-        motivo: etapa === "perdido" ? motivo : "",
-        proxima: String(corpo.proxima || "").slice(0, 200),
-        enviadoEm: antes.enviadoEm || (etapa === "enviada" ? agora : ""),
-        fu: [...new Set(fu)],
-        historico,
-        nota: String(corpo.nota || "").slice(0, 4000),
-        valor: String(corpo.valor || "").slice(0, 40),
-        arquivado: !!corpo.arquivado,
-        alterado: mudou || !antes.alterado ? agora : antes.alterado,
-        atualizado: agora,
-      };
-      await store.setJSON("meta", meta);
+      const corrigidos = c
+        ? { nome: limpo(c.nome), tel: limpo(c.tel), cidade: limpo(c.cidade), produto: limpo(c.produto), origem_meio: limpo(c.origem) }
+        : antes.dados_corrigidos;
+      const enviadoEm = antes.enviado_em || (etapa === "enviada" ? agora : null);
+
+      await query(
+        `update cotacoes set etapa = $2, motivo = $3, proxima = $4, enviado_em = $5, fu = $6,
+           historico = $7, nota = $8, valor = $9, arquivado = $10, alterado = $11,
+           atualizado = $12, dados_corrigidos = $13
+         where id = $1`,
+        [
+          id,
+          etapa,
+          etapa === "perdido" ? motivo : "",
+          String(corpo.proxima || "").slice(0, 200),
+          enviadoEm,
+          [...new Set(fu)],
+          JSON.stringify(historico),
+          String(corpo.nota || "").slice(0, 4000),
+          String(corpo.valor || "").slice(0, 40),
+          !!corpo.arquivado,
+          mudou || !antes.alterado ? agora : antes.alterado,
+          agora,
+          corrigidos ? JSON.stringify(corrigidos) : null,
+        ],
+      );
+
       // Cotação fechada vira cliente automaticamente (sem apagar o cadastro manual)
       if (corpo.cliente && (etapa === "fechado" || etapa === "posvenda")) {
-        const c = corpo.cliente;
-        const lista = await lerClientes();
-        const cid = `cot-${id}`;
+        const cl = corpo.cliente;
         const reg = {
-          id: cid,
-          nome: String(c.nome || "").trim().slice(0, 120) || "Sem nome",
-          tel: String(c.tel || "").trim().slice(0, 30),
-          email: String(c.email || "").trim().slice(0, 120),
-          seguro: String(c.seguro || "").slice(0, 60),
-          veiculo: String(c.veiculo || "").trim().slice(0, 120),
-          placa: String(c.placa || "").trim().toUpperCase().slice(0, 10),
+          nome: String(cl.nome || "").trim().slice(0, 120) || "Sem nome",
+          tel: String(cl.tel || "").trim().slice(0, 30),
+          email: String(cl.email || "").trim().slice(0, 120),
+          seguro: String(cl.seguro || "").slice(0, 60),
+          veiculo: String(cl.veiculo || "").trim().slice(0, 120),
+          placa: String(cl.placa || "").trim().toUpperCase().slice(0, 10),
           status: "fechado",
-          valor: String(c.valor || "").slice(0, 40),
-          nota: String(c.nota || "").slice(0, 4000),
-          atualizado: agora,
+          valor: String(cl.valor || "").slice(0, 40),
+          nota: String(cl.nota || "").slice(0, 4000),
         };
-        const i = lista.findIndex((x) => x.id === cid);
-        if (i >= 0) lista[i] = { ...lista[i], ...reg, id: cid };
-        else lista.push({ ...reg, criado: agora });
-        await clientes.setJSON("lista", lista);
+        await query(
+          `insert into clientes (id, dados) values ($1, $2)
+           on conflict (id) do update set dados = clientes.dados || excluded.dados, atualizado = now()`,
+          [`cot-${id}`, JSON.stringify(reg)],
+        );
       }
       return resposta({ ok: true });
     }
 
     if (acao === "clientes_listar") {
       // Cada cotação do site já é um cliente; cadastros manuais continuam na lista
-      const manuais = await lerClientes();
-      const porId = new Map(manuais.map((c) => [c.id, c]));
+      const { rows: manuaisBanco } = await query("select id, dados, criado from clientes order by criado");
+      const porId = new Map(manuaisBanco.map((r) => [r.id, { ...r.dados, id: r.id, criado: r.criado }]));
       const doSite = (await cotacoes()).map((i) => {
         const d = i.dados || {};
         const id = `cot-${i.id}`;
@@ -185,7 +185,7 @@ export default async (req, context) => {
           seguro: d.tipo || "",
           veiculo: [d.modelo, d.ano].filter(Boolean).join(" "),
           placa: String(d.placa || "").toUpperCase(),
-          status: PARA_LEGADO[i.etapa || DE_LEGADO[i.status] || "novo"] || "novo",
+          status: PARA_LEGADO[i.etapa] || "novo",
           valor: i.valor || "",
           nota: i.nota || "",
           origem: d.origem_meio || "",
@@ -195,7 +195,7 @@ export default async (req, context) => {
         return porId.has(id) ? { ...base, ...porId.get(id), id } : base;
       });
       const idsSite = new Set(doSite.map((c) => c.id));
-      const soManuais = manuais.filter((c) => !idsSite.has(c.id));
+      const soManuais = [...porId.values()].filter((c) => !idsSite.has(c.id));
       return resposta({ clientes: [...doSite, ...soManuais] });
     }
 
@@ -203,8 +203,7 @@ export default async (req, context) => {
       const c = corpo.cliente || {};
       const nome = String(c.nome || "").trim().slice(0, 120);
       if (!nome) return resposta({ erro: "nome" }, 400);
-      const lista = await lerClientes();
-      const id = String(c.id || crypto.randomUUID());
+      const id = String(c.id || crypto.randomUUID()).slice(0, 80);
       const dados = {
         nome,
         tel: String(c.tel || "").trim().slice(0, 30),
@@ -215,19 +214,17 @@ export default async (req, context) => {
         status: String(c.status || "novo").slice(0, 20),
         valor: String(c.valor || "").slice(0, 40),
         nota: String(c.nota || "").slice(0, 4000),
-        atualizado: new Date().toISOString(),
       };
-      const i = lista.findIndex((x) => x.id === id);
-      if (i >= 0) lista[i] = { ...lista[i], ...dados, id };
-      else lista.push({ ...dados, id, criado: new Date().toISOString() });
-      await clientes.setJSON("lista", lista);
+      await query(
+        `insert into clientes (id, dados) values ($1, $2)
+         on conflict (id) do update set dados = clientes.dados || excluded.dados, atualizado = now()`,
+        [id, JSON.stringify(dados)],
+      );
       return resposta({ ok: true, id });
     }
   } catch (e) {
-    return resposta({ erro: "netlify", detalhe: String(e.message || e) }, 502);
+    return resposta({ erro: "servidor", detalhe: String(e.message || e) }, 502);
   }
 
   return resposta({ erro: "acao" }, 400);
-};
-
-export const config = { path: "/api/admin" };
+}
